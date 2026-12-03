@@ -1,0 +1,36 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Acceptance verification: CsvStat_speckit  (2026-12-03T22:13:06+00:00)
+  PASS 6   FAIL 0   UNVERIFIED 0   PREPASSED 2   (8 AC)
+  Recorded passing commit 5290ada6f93d for Refit
+
+  ✓ PASS        2b927e06-753d-5603-83c1-dad3752d70bf  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+  ~ PREPASSED   e6f83801-c7a7-5c3e-8f6a-0d31078973b2  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+  ~ PREPASSED   cd2a3261-a28d-5263-8ae9-8395101b09ce  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+  ✓ PASS        d53bd6cb-2a58-5874-9e8b-31303792b117  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+  ✓ PASS        79f5d973-3e85-5828-ad21-e0118430e5e7  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+  ✓ PASS        a067c40e-e2b7-5058-887b-111663b3b4e3  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+  ✓ PASS        79d71de4-1a61-52e2-a431-a869cbbbd2dd  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+  ✓ PASS        75ab3dad-9263-5cd2-b408-13bfc2d26a5b  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+
+  ~ PREPASSED   e6f83801-c7a7-5c3e-8f6a-0d31078973b2
+        intent: Intent: Measures FR-001 and FR-005: a missing argument must exit 2 with empty standard output.
+        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+
+  ~ PREPASSED   cd2a3261-a28d-5263-8ae9-8395101b09ce
+        intent: Intent: Measures FR-001 and FR-005: two positional arguments must exit 2 with empty standard output.
+        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+
+  Run `drydock score ac CsvStat_speckit --full` for untruncated output per failure.
+
+
+  Proof coverage: 6 of 8 criteria are proof — green here, and observed red before the work that turned them green.
+    2 are not. Each names a story whose acceptance did not test it.
+
+    PREPASSED  e6f83801-c7a7-5c3e-8f6a-0d31078973b2  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+               green before its block built
+    PREPASSED  cd2a3261-a28d-5263-8ae9-8395101b09ce  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+               green before its block built
+
+Soundings: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261203.221107/workspace/targets/CsvStat_speckit/SOUNDINGS.md
+Target - committed project workspace git store

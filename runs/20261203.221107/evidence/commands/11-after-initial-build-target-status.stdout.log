@@ -1,0 +1,25 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261203.221107/workspace/targets/CsvStat_speckit
+  Name            CsvStat_speckit
+  Phase           Loop
+  State           1 closed/implemented
+  Build evidence  Build fb15df3e-ff2f-42f4-b877-0b14c91d4c32: passing=5290ada6f93d42a1aeea0c732ecd42994e1bd231 applied=1 superseded=0 workspace=/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261203.221107/build/CsvStat_speckit
+  Build evidence  Criteria: terminal=0; executions=16
+  Build evidence  Measurement: 20 criterion runs; unknown=0; coverage is a lower bound
+  Build evidence  Coverage dimensions: child_processes=partial, file_writes=partial, native=unavailable, python=observed, services=unknown, threads=observed
+  Build evidence  Core c2ef18aa-8238-41d5-a773-de8751ef8a1a: active measured radius=103; build=fb15df3e-ff2f-42f4-b877-0b14c91d4c32
+  Metadata        built · complete
+  Sources         0 imported · 1 authored blueprint files
+  Blueprint       ✗  3 errors · 0 warnings
+    ✗  Required files: README.md is missing
+    ✗  Required files: ARCHITECTURE.md is missing
+    ✗  METADATA fields: short_description not set in METADATA.md
+       → Set `short_description:` in CsvStat_speckit/METADATA.md to one line describing the project, or run `drydock analyze CsvStat_speckit` to have one proposed from the sources.
+  Plan            1 closed/implemented
+  Frontier        (none)
+  Workflow        2 steps
+                  Initialize         complete at 2026-12-03T22:11:07.895+00:00
+                  Build              complete at 2026-12-03T22:13:05.460+00:00
+  Next step       drydock refit CsvStat_speckit BOTH <Scope> <Change>

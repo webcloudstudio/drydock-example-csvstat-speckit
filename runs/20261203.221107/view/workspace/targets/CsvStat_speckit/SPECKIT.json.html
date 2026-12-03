@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/CsvStat_speckit/SPECKIT.json</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/CsvStat_speckit/SPECKIT.json</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/CsvStat_speckit/SPECKIT.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 1,
+  &quot;format&quot;: &quot;spec-kit&quot;,
+  &quot;root&quot;: &quot;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261203.221107/speckit&quot;,
+  &quot;code&quot;: null,
+  &quot;pinned_at&quot;: &quot;2026-12-03T22:11:17+00:00&quot;,
+  &quot;digests&quot;: {
+    &quot;.specify/memory/constitution.md&quot;: &quot;464c506b3e02a4a038812eadf823f0f5a015488578b35bd8ebb8d6b1de67ac48&quot;,
+    &quot;specs/001-csv-profile/plan.md&quot;: &quot;c9c9e775550b95f36964740aacb1cac0598b9d9575d43655a9a016fc393c3fef&quot;,
+    &quot;specs/001-csv-profile/spec.md&quot;: &quot;094adda8d249a321ed6b8bb6cd6366ac725f27ad2b799f83b162e716e3c1205d&quot;
+  },
+  &quot;stack&quot;: {
+    &quot;language&quot;: &quot;python&quot;,
+    &quot;storage&quot;: &quot;none&quot;,
+    &quot;source&quot;: &quot;plan.md&quot;
+  },
+  &quot;features&quot;: [
+    {
+      &quot;id&quot;: &quot;001-csv-profile&quot;,
+      &quot;directory&quot;: &quot;001-csv-profile&quot;,
+      &quot;files&quot;: [
+        &quot;specs/001-csv-profile/spec.md&quot;,
+        &quot;specs/001-csv-profile/plan.md&quot;
+      ],
+      &quot;stories&quot;: [
+        {
+          &quot;number&quot;: 1,
+          &quot;title&quot;: &quot;Profile an integer column&quot;,
+          &quot;priority&quot;: &quot;P1&quot;
+        }
+      ],
+      &quot;tasks&quot;: [],
+      &quot;prerequisites&quot;: []
+    }
+  ],
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;001-csv-profile-us1&quot;,
+      &quot;kind&quot;: &quot;story&quot;,
+      &quot;feature&quot;: &quot;001-csv-profile&quot;,
+      &quot;story&quot;: 1,
+      &quot;implements&quot;: &quot;speckit/001-csv-profile-us1.md&quot;,
+      &quot;context&quot;: [
+        &quot;specs/001-csv-profile/spec.md&quot;,
+        &quot;specs/001-csv-profile/plan.md&quot;,
+        &quot;.specify/memory/constitution.md&quot;
+      ],
+      &quot;source_tasks&quot;: [],
+      &quot;depends&quot;: []
+    }
+  ],
+  &quot;ledger&quot;: {
+    &quot;001-csv-profile&quot;: {
+      &quot;provides&quot;: [],
+      &quot;consumes&quot;: [],
+      &quot;routes&quot;: [],
+      &quot;description&quot;: &quot;Feature Specification: CSV Integer Profile&quot;,
+      &quot;existing&quot;: {},
+      &quot;source&quot;: &quot;unresolved&quot;
+    }
+  },
+  &quot;obligations&quot;: [
+    {
+      &quot;obligation&quot;: &quot;001-csv-profile/FR-001&quot;,
+      &quot;source&quot;: &quot;specs/001-csv-profile/spec.md&quot;,
+      &quot;text&quot;: &quot;The CLI accepts exactly one positional argument, the path of a UTF-8 CSV file.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-empty-arg&quot;,
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-extra-arg&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-csv-profile-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-csv-profile/FR-002&quot;,
+      &quot;source&quot;: &quot;specs/001-csv-profile/spec.md&quot;,
+      &quot;text&quot;: &quot;The file has exactly one column named `value`, followed by one or more integer records. Integers match `-?[0-9]+`.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-non-integer&quot;,
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-integer-pattern-accepts-sign&quot;,
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-non-ascii-digit-rejected&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-csv-profile-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-csv-profile/FR-003&quot;,
+      &quot;source&quot;: &quot;specs/001-csv-profile/spec.md&quot;,
+      &quot;text&quot;: &quot;On valid input the CLI writes the header `column,type,rows,nulls,distinct,min,max,sum,mean,median` followed by one CSV row. Fields are `value`, `integer`, row count, `0`, count of distinct integer values, minimum, maximum, sum, mean, and median.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-csv-profile-us1#001-csv-profile-us1-s1&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-csv-profile-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-csv-profile/FR-004&quot;,
+      &quot;source&quot;: &quot;specs/001-csv-profile/spec.md&quot;,
+      &quot;text&quot;: &quot;Mean and median use exactly two decimal places, rounded half away from zero. The other numerical fields are base-10 integers. Output uses LF line endings and ends in LF.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-csv-profile-us1#001-csv-profile-us1-s1&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-csv-profile-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-csv-profile/FR-005&quot;,
+      &quot;source&quot;: &quot;specs/001-csv-profile/spec.md&quot;,
+      &quot;text&quot;: &quot;A missing or extra argument exits 2 with empty standard output. An unreadable file exits 1 with empty standard output. Invalid CSV, an incorrect header, no data records, extra fields, or a non-integer value exits 3 with empty standard output. Diagnostics go to standard error.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-empty-arg&quot;,
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-extra-arg&quot;,
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-unreadable&quot;,
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-non-integer&quot;,
+        &quot;001-csv-profile-us1#001-csv-profile-us1-boundary-no-records&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-csv-profile-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-csv-profile/US1-S1&quot;,
+      &quot;source&quot;: &quot;specs/001-csv-profile/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** a CSV file with header `value` and rows `1`, `2`, and `3`, **When** the user runs `python csvstat.py FILE`, **Then** standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0, as FR-003 and FR-004 require:&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-csv-profile-us1#001-csv-profile-us1-s1&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-csv-profile-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    }
+  ],
+  &quot;questions&quot;: [],
+  &quot;revision_binding&quot;: {
+    &quot;source_id&quot;: &quot;c4a5fbeb0c9a266e7edf2dc553b878a4a9f194da57a0e52bcf9dbb6f0b2ae3fe&quot;,
+    &quot;shared&quot;: &quot;44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a&quot;,
+    &quot;owners&quot;: [
+      {
+        &quot;node&quot;: &quot;001-csv-profile-us1&quot;,
+        &quot;path&quot;: &quot;blueprint/speckit/001-csv-profile-us1.md&quot;,
+        &quot;identity&quot;: &quot;c2ef18aa-8238-41d5-a773-de8751ef8a1a&quot;,
+        &quot;revision&quot;: 1,
+        &quot;fingerprint&quot;: &quot;cebb06acc7732e0e5aa45550dd4d5d42e40a140c452fdc7b07f96ad4cad6a5ad&quot;,
+        &quot;artifact&quot;: &quot;47a6a4920acbff5521e441e9a7c11102a2a3f05cd6a7dd17e973fac63de02f26&quot;
+      }
+    ],
+    &quot;raw_id&quot;: &quot;e2d7ebd8f3ed0a16b2dd21bf41decade7fe9ebbf6aa69900c03d0ea1ea0f1e70&quot;
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

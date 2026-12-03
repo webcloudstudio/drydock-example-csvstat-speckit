@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/CsvStat_speckit/csvstat.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/CsvStat_speckit/csvstat.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/CsvStat_speckit/csvstat.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;CSV integer profile command-line tool.
+
+Usage: python csvstat.py FILE
+
+Reads a UTF-8 CSV file with exactly one column named ``value`` followed by one
+or more integer records, and writes a one-row profile to standard output.
+
+Exit codes:
+    0  success
+    1  the file is unreadable
+    2  wrong number of positional arguments
+    3  invalid CSV content (bad header, no records, extra fields, non-integer)
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import csv
+import io
+import re
+import sys
+from collections.abc import Sequence
+from fractions import Fraction
+from typing import TextIO
+
+EXIT_OK = 0
+EXIT_UNREADABLE = 1
+EXIT_USAGE = 2
+EXIT_INVALID = 3
+
+HEADER_NAME = &quot;value&quot;
+OUTPUT_HEADER = &quot;column,type,rows,nulls,distinct,min,max,sum,mean,median&quot;
+INTEGER_PATTERN = re.compile(r&quot;-?[0-9]+&quot;)
+
+
+class InvalidInput(Exception):
+    &quot;&quot;&quot;Raised when the CSV content violates the specification.&quot;&quot;&quot;
+
+
+class UnreadableInput(Exception):
+    &quot;&quot;&quot;Raised when the input file cannot be opened or read.&quot;&quot;&quot;
+
+
+def parse_values(lines: Sequence[str]) -&gt; list[int]:
+    &quot;&quot;&quot;Parse CSV lines (header first) into a list of integers.
+
+    Raises InvalidInput for any content that violates the specification.
+    &quot;&quot;&quot;
+    try:
+        rows = list(csv.reader(lines))
+    except csv.Error as exc:
+        raise InvalidInput(f&quot;invalid CSV: {exc}&quot;) from exc
+
+    if not rows:
+        raise InvalidInput(&quot;file is empty: missing header&quot;)
+
+    header = rows[0]
+    if header != [HEADER_NAME]:
+        raise InvalidInput(f&quot;header must be exactly &#x27;{HEADER_NAME}&#x27;, got {header!r}&quot;)
+
+    values: list[int] = []
+    for line_number, row in enumerate(rows[1:], start=2):
+        if len(row) != 1:
+            raise InvalidInput(
+                f&quot;record on line {line_number} must have exactly one field, got {len(row)}&quot;
+            )
+        text = row[0]
+        if not INTEGER_PATTERN.fullmatch(text):
+            raise InvalidInput(f&quot;non-integer value on line {line_number}: {text!r}&quot;)
+        values.append(int(text))
+
+    if not values:
+        raise InvalidInput(&quot;no data records after the header&quot;)
+    return values
+
+
+def round_half_away_from_zero_hundredths(value: Fraction) -&gt; int:
+    &quot;&quot;&quot;Return ``value`` multiplied by 100 and rounded half away from zero.&quot;&quot;&quot;
+    scaled = value * 100
+    magnitude = abs(scaled)
+    rounded = int(magnitude + Fraction(1, 2))  # floor(|x| + 1/2)
+    return -rounded if scaled &lt; 0 else rounded
+
+
+def format_hundredths(hundredths: int) -&gt; str:
+    &quot;&quot;&quot;Format an integer count of hundredths as a two-decimal string.&quot;&quot;&quot;
+    sign = &quot;-&quot; if hundredths &lt; 0 else &quot;&quot;
+    magnitude = abs(hundredths)
+    return f&quot;{sign}{magnitude // 100}.{magnitude % 100:02d}&quot;
+
+
+def median_of(sorted_values: list[int]) -&gt; Fraction:
+    count = len(sorted_values)
+    middle = count // 2
+    if count % 2 == 1:
+        return Fraction(sorted_values[middle])
+    return Fraction(sorted_values[middle - 1] + sorted_values[middle], 2)
+
+
+def profile(values: list[int]) -&gt; str:
+    &quot;&quot;&quot;Return the two-line profile output (header and one data row, LF-terminated).&quot;&quot;&quot;
+    ordered = sorted(values)
+    rows = len(values)
+    total = sum(values)
+    mean = format_hundredths(round_half_away_from_zero_hundredths(Fraction(total, rows)))
+    median = format_hundredths(round_half_away_from_zero_hundredths(median_of(ordered)))
+    fields = [
+        HEADER_NAME,
+        &quot;integer&quot;,
+        str(rows),
+        &quot;0&quot;,
+        str(len(set(values))),
+        str(ordered[0]),
+        str(ordered[-1]),
+        str(total),
+        mean,
+        median,
+    ]
+    return f&quot;{OUTPUT_HEADER}\n{&#x27;,&#x27;.join(fields)}\n&quot;
+
+
+def read_lines(path: str) -&gt; list[str]:
+    &quot;&quot;&quot;Read the file as UTF-8 and split it into lines for csv.reader.
+
+    Uses ``io.StringIO(newline=&quot;&quot;)`` so line endings are recognised without
+    altering characters inside quoted fields.
+    &quot;&quot;&quot;
+    try:
+        with open(path, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as handle:
+            text = handle.read()
+    except UnicodeDecodeError as exc:
+        raise InvalidInput(f&quot;file is not valid UTF-8: {exc}&quot;) from exc
+    except OSError as exc:
+        raise UnreadableInput(f&quot;cannot read {path!r}: {exc.strerror or exc}&quot;) from exc
+    return list(io.StringIO(text, newline=&quot;&quot;))
+
+
+def run(argv: Sequence[str], stdout: TextIO, stderr: TextIO) -&gt; int:
+    &quot;&quot;&quot;Execute the tool with ``argv`` (excluding the program name).&quot;&quot;&quot;
+    if len(argv) != 1:
+        print(
+            f&quot;usage: csvstat.py FILE (got {len(argv)} arguments)&quot;,
+            file=stderr,
+        )
+        return EXIT_USAGE
+
+    try:
+        lines = read_lines(argv[0])
+        values = parse_values(lines)
+    except UnreadableInput as exc:
+        print(f&quot;error: {exc}&quot;, file=stderr)
+        return EXIT_UNREADABLE
+    except InvalidInput as exc:
+        print(f&quot;error: {exc}&quot;, file=stderr)
+        return EXIT_INVALID
+
+    stdout.write(profile(values))
+    return EXIT_OK
+
+
+def main() -&gt; int:
+    return run(sys.argv[1:], sys.stdout, sys.stderr)
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+--- llm 1/1 · speckit · claude claude-haiku-5-5 · 20261203.221108.005Z-4cbcde71 ---
+2026-12-03 17:11:08 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+    elapsed=9.0s   provider=8.2s   turns=1   cached=649 (100% hit)   uncached=2   write 4,713   out=2,378   cost=$0.0021   tps=264.9

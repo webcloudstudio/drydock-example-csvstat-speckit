@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/04-after-speckit-target-status.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/04-after-speckit-target-status.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/04-after-speckit-target-status.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261203.221107/workspace/targets/CsvStat_speckit
+  Name            CsvStat_speckit
+  Phase           Implement
+  State           1 pending
+  Metadata        init
+  Sources         0 imported · 1 authored blueprint files
+  Blueprint       ✗  3 errors · 0 warnings
+    ✗  Required files: README.md is missing
+    ✗  Required files: ARCHITECTURE.md is missing
+    ✗  METADATA fields: short_description not set in METADATA.md
+       → Set `short_description:` in CsvStat_speckit/METADATA.md to one line describing the project, or run `drydock analyze CsvStat_speckit` to have one proposed from the sources.
+  Plan            1 pending
+  Frontier        001-csv-profile-us1: 001-csv-profile US1: Profile an integer column
+  Workflow        1 steps
+                  Initialize         complete at 2026-12-03T22:11:07.895+00:00
+  Next step       drydock build CsvStat_speckit  (frontier: 001-csv-profile US1: Profile an integer column)
+</pre></article>
+</main>
+</body>
+</html>

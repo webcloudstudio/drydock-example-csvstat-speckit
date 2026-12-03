@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/CsvStat_speckit/blueprint/speckit/001-csv-profile-us1.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/CsvStat_speckit/blueprint/speckit/001-csv-profile-us1.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/CsvStat_speckit/blueprint/speckit/001-csv-profile-us1.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: c2ef18aa-8238-41d5-a773-de8751ef8a1a drydock_core_id: c2ef18aa-8238-41d5-a773-de8751ef8a1a</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: c4a5fbeb0c9a266e7edf2dc553b878a4a9f194da57a0e52bcf9dbb6f0b2ae3fe --&gt;</p>
+<h1>ACCEPTANCE: 001-csv-profile US1: Profile an integer column</h1>
+<p>&lt;!-- Drydock-managed acceptance companion. Edit the original Spec Kit source. --&gt;</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Node</td><td><code>001-csv-profile-us1</code></td></tr><tr><td>Kind</td><td>story</td></tr><tr><td>Feature</td><td><code>001-csv-profile</code></td></tr></tbody></table></div>
+<h2>Sources</h2>
+<ul><li><code>specs/001-csv-profile/spec.md</code> sha256 <code>094adda8d249a321</code></li><li><code>specs/001-csv-profile/plan.md</code> sha256 <code>c9c9e775550b95f3</code></li><li><code>.specify/memory/constitution.md</code> sha256 <code>464c506b3e02a4a0</code></li></ul>
+<h2>Source Scenarios</h2>
+<ul><li><code>001-csv-profile-us1-s1</code> — <strong>Given</strong> a CSV file with header <code>value</code> and rows <code>1</code>, <code>2</code>, and <code>3</code>, <strong>When</strong> the user runs <code>python csvstat.py FILE</code>, <strong>Then</strong> standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0, as FR-003 and FR-004 require:</li></ul>
+<h2>Programmatic Acceptance</h2>
+<h3>001-csv-profile-us1-s1</h3>
+<p>Intent: Measures scenario 1 (FR-003, FR-004): a file with header <code>value</code> and rows 1, 2, 3 produces exactly the two specified output lines, empty stderr, and exit code 0.</p>
+<pre><code>import subprocess
+import sys
+import tempfile
+import os
+
+def run():
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, &quot;data.csv&quot;)
+        with open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+            f.write(&quot;value\n1\n2\n3\n&quot;)
+        r = subprocess.run(
+            [sys.executable, &quot;csvstat.py&quot;, path],
+            capture_output=True, cwd=os.getcwd(),
+        )
+    expected = (
+        &quot;column,type,rows,nulls,distinct,min,max,sum,mean,median\n&quot;
+        &quot;value,integer,3,0,3,1,3,6,2.00,2.00\n&quot;
+    ).encode(&quot;utf-8&quot;)
+    assert r.stdout == expected, f&quot;stdout mismatch: {r.stdout!r}&quot;
+    assert r.stderr == b&quot;&quot;, f&quot;stderr not empty: {r.stderr!r}&quot;
+    assert r.returncode == 0, f&quot;exit code {r.returncode}&quot;
+
+run()</code></pre>
+<h3>001-csv-profile-us1-boundary-empty-arg</h3>
+<p>Intent: Measures FR-001 and FR-005: a missing argument must exit 2 with empty standard output.</p>
+<pre><code>import subprocess
+import sys
+import os
+
+r = subprocess.run(
+    [sys.executable, &quot;csvstat.py&quot;],
+    capture_output=True, cwd=os.getcwd(),
+)
+assert r.returncode == 2, f&quot;exit code {r.returncode}&quot;
+assert r.stdout == b&quot;&quot;, f&quot;stdout not empty: {r.stdout!r}&quot;</code></pre>
+<h3>001-csv-profile-us1-boundary-extra-arg</h3>
+<p>Intent: Measures FR-001 and FR-005: two positional arguments must exit 2 with empty standard output.</p>
+<pre><code>import subprocess
+import sys
+import tempfile
+import os
+
+with tempfile.TemporaryDirectory() as d:
+    a = os.path.join(d, &quot;a.csv&quot;)
+    b = os.path.join(d, &quot;b.csv&quot;)
+    for p in (a, b):
+        with open(p, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+            f.write(&quot;value\n1\n&quot;)
+    r = subprocess.run(
+        [sys.executable, &quot;csvstat.py&quot;, a, b],
+        capture_output=True, cwd=os.getcwd(),
+    )
+assert r.returncode == 2, f&quot;exit code {r.returncode}&quot;
+assert r.stdout == b&quot;&quot;, f&quot;stdout not empty: {r.stdout!r}&quot;</code></pre>
+<h3>001-csv-profile-us1-boundary-unreadable</h3>
+<p>Intent: Measures FR-005: a nonexistent file path must exit 1 with empty standard output.</p>
+<pre><code>import subprocess
+import sys
+import tempfile
+import os
+
+with tempfile.TemporaryDirectory() as d:
+    missing = os.path.join(d, &quot;does-not-exist.csv&quot;)
+    r = subprocess.run(
+        [sys.executable, &quot;csvstat.py&quot;, missing],
+        capture_output=True, cwd=os.getcwd(),
+    )
+assert r.returncode == 1, f&quot;exit code {r.returncode}&quot;
+assert r.stdout == b&quot;&quot;, f&quot;stdout not empty: {r.stdout!r}&quot;</code></pre>
+<h3>001-csv-profile-us1-boundary-non-integer</h3>
+<p>Intent: Measures FR-002 and FR-005: a non-integer value (<code>1.5</code>) must exit 3 with empty standard output.</p>
+<pre><code>import subprocess
+import sys
+import tempfile
+import os
+
+with tempfile.TemporaryDirectory() as d:
+    p = os.path.join(d, &quot;bad.csv&quot;)
+    with open(p, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;value\n1\n1.5\n&quot;)
+    r = subprocess.run(
+        [sys.executable, &quot;csvstat.py&quot;, p],
+        capture_output=True, cwd=os.getcwd(),
+    )
+assert r.returncode == 3, f&quot;exit code {r.returncode}&quot;
+assert r.stdout == b&quot;&quot;, f&quot;stdout not empty: {r.stdout!r}&quot;</code></pre>
+<h3>001-csv-profile-us1-boundary-no-records</h3>
+<p>Intent: Measures FR-005: a header with no data records must exit 3 with empty standard output.</p>
+<pre><code>import subprocess
+import sys
+import tempfile
+import os
+
+with tempfile.TemporaryDirectory() as d:
+    p = os.path.join(d, &quot;empty.csv&quot;)
+    with open(p, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;value\n&quot;)
+    r = subprocess.run(
+        [sys.executable, &quot;csvstat.py&quot;, p],
+        capture_output=True, cwd=os.getcwd(),
+    )
+assert r.returncode == 3, f&quot;exit code {r.returncode}&quot;
+assert r.stdout == b&quot;&quot;, f&quot;stdout not empty: {r.stdout!r}&quot;</code></pre>
+<h3>001-csv-profile-us1-boundary-integer-pattern-accepts-sign</h3>
+<p>Intent: Measures FR-002 closed-set definition: a listed member (negative integer <code>-5</code> matching <code>-?[0-9]+</code>) is accepted with exit 0.</p>
+<pre><code>import subprocess
+import sys
+import tempfile
+import os
+
+with tempfile.TemporaryDirectory() as d:
+    p = os.path.join(d, &quot;neg.csv&quot;)
+    with open(p, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;value\n-5\n&quot;)
+    r = subprocess.run(
+        [sys.executable, &quot;csvstat.py&quot;, p],
+        capture_output=True, cwd=os.getcwd(),
+    )
+assert r.returncode == 0, f&quot;exit code {r.returncode}, stderr={r.stderr!r}&quot;
+assert r.stdout.startswith(b&quot;column,type,rows,nulls,distinct,min,max,sum,mean,median\n&quot;), f&quot;header wrong: {r.stdout!r}&quot;</code></pre>
+<h3>001-csv-profile-us1-boundary-non-ascii-digit-rejected</h3>
+<p>Intent: Measures FR-002 closed-set definition: a plausible value outside the pattern <code>-?[0-9]+</code> (a non-ASCII digit such as Arabic-Indic <code>٣</code>) must not be treated as an integer and must exit 3.</p>
+<pre><code>import subprocess
+import sys
+import tempfile
+import os
+
+with tempfile.TemporaryDirectory() as d:
+    p = os.path.join(d, &quot;digit.csv&quot;)
+    with open(p, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;value\n\u0663\n&quot;)
+    r = subprocess.run(
+        [sys.executable, &quot;csvstat.py&quot;, p],
+        capture_output=True, cwd=os.getcwd(),
+    )
+assert r.returncode == 3, f&quot;exit code {r.returncode}&quot;
+assert r.stdout == b&quot;&quot;, f&quot;stdout not empty: {r.stdout!r}&quot;</code></pre></article>
+</main>
+</body>
+</html>

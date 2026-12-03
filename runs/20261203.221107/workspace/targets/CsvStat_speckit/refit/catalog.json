@@ -1,0 +1,24 @@
+{
+  "blueprints": {
+    "c2ef18aa-8238-41d5-a773-de8751ef8a1a": {
+      "core_id": "c2ef18aa-8238-41d5-a773-de8751ef8a1a",
+      "lifecycle": "Active",
+      "path": "blueprint/speckit/001-csv-profile-us1.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "47a6a4920acbff5521e441e9a7c11102a2a3f05cd6a7dd17e973fac63de02f26"
+    }
+  },
+  "ownership": {
+    "c2ef18aa-8238-41d5-a773-de8751ef8a1a": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/speckit/001-csv-profile-us1.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}
