@@ -1,0 +1,12 @@
+drydock build refused: CsvStat_speckit is blocked.
+
+╭─ A BLOCKER WAS FOUND ────────────────────────────────────────────────╮
+│ Command: drydock uat CsvStat_speckit                                 │
+│ Time: 2026-12-03T13:13:02-05:00                                      │
+│ Description: initial                                                 │
+│   diagnosis did not restore progress                                 │
+│ Repair: Fix the error above, then rerun drydock uat CsvStat_speckit. │
+╰──────────────────────────────────────────────────────────────────────╯
+
+Blocker details: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261203.181212/workspace/targets/CsvStat_speckit/BLOCKERS.md
+Resolve the reported error, then rerun the command shown above.
