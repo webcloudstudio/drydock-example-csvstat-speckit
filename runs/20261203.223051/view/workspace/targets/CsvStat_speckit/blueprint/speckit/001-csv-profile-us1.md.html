@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/CsvStat_speckit/blueprint/speckit/001-csv-profile-us1.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/CsvStat_speckit/blueprint/speckit/001-csv-profile-us1.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/CsvStat_speckit/blueprint/speckit/001-csv-profile-us1.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 179bc1af-80fa-4a0b-80b1-d5f61cfcb15b drydock_core_id: 179bc1af-80fa-4a0b-80b1-d5f61cfcb15b</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: c4a5fbeb0c9a266e7edf2dc553b878a4a9f194da57a0e52bcf9dbb6f0b2ae3fe --&gt;</p>
+<h1>ACCEPTANCE: 001-csv-profile US1: Profile an integer column</h1>
+<p>&lt;!-- Drydock-managed acceptance companion. Edit the original Spec Kit source. --&gt;</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Node</td><td><code>001-csv-profile-us1</code></td></tr><tr><td>Kind</td><td>story</td></tr><tr><td>Feature</td><td><code>001-csv-profile</code></td></tr></tbody></table></div>
+<h2>Sources</h2>
+<ul><li><code>specs/001-csv-profile/spec.md</code> sha256 <code>094adda8d249a321</code></li><li><code>specs/001-csv-profile/plan.md</code> sha256 <code>c9c9e775550b95f3</code></li><li><code>.specify/memory/constitution.md</code> sha256 <code>464c506b3e02a4a0</code></li></ul>
+<h2>Source Scenarios</h2>
+<ul><li><code>001-csv-profile-us1-s1</code> — <strong>Given</strong> a CSV file with header <code>value</code> and rows <code>1</code>, <code>2</code>, and <code>3</code>, <strong>When</strong> the user runs <code>python csvstat.py FILE</code>, <strong>Then</strong> standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0, as FR-003 and FR-004 require:</li></ul>
+<h2>Programmatic Acceptance</h2>
+<h3>001-csv-profile-us1-s1</h3>
+<p>Measures scenario 001-csv-profile-us1-s1 (FR-003, FR-004): exact stdout bytes, empty stderr, and exit 0 for a three-row integer column.</p>
+<pre><code>import os, subprocess, sys, tempfile
+assert os.path.isfile(&quot;csvstat.py&quot;), &quot;csvstat.py is missing&quot;
+d = tempfile.mkdtemp()
+p = os.path.join(d, &quot;in.csv&quot;)
+with open(p, &quot;wb&quot;) as f:
+    f.write(b&quot;value\n1\n2\n3\n&quot;)
+r = subprocess.run([sys.executable, &quot;csvstat.py&quot;, p], capture_output=True, timeout=30)
+assert r.stdout == b&quot;column,type,rows,nulls,distinct,min,max,sum,mean,median\nvalue,integer,3,0,3,1,3,6,2.00,2.00\n&quot;, repr(r.stdout)
+assert r.stderr == b&quot;&quot;, repr(r.stderr)
+assert r.returncode == 0, r.returncode</code></pre>
+<h3>001-csv-profile-us1-arg-count</h3>
+<p>Measures FR-001 and FR-005: zero arguments and two arguments each exit 2 with empty standard output.</p>
+<pre><code>import os, subprocess, sys, tempfile
+assert os.path.isfile(&quot;csvstat.py&quot;), &quot;csvstat.py is missing&quot;
+d = tempfile.mkdtemp()
+p = os.path.join(d, &quot;in.csv&quot;)
+with open(p, &quot;wb&quot;) as f:
+    f.write(b&quot;value\n1\n&quot;)
+none = subprocess.run([sys.executable, &quot;csvstat.py&quot;], capture_output=True, timeout=30)
+assert none.returncode == 2, none.returncode
+assert none.stdout == b&quot;&quot;, repr(none.stdout)
+extra = subprocess.run([sys.executable, &quot;csvstat.py&quot;, p, p], capture_output=True, timeout=30)
+assert extra.returncode == 2, extra.returncode
+assert extra.stdout == b&quot;&quot;, repr(extra.stdout)</code></pre>
+<h3>001-csv-profile-us1-unreadable-exit</h3>
+<p>Measures FR-005: a path that does not exist, which the spec treats as unreadable, exits 1 with empty standard output.</p>
+<pre><code>import os, subprocess, sys, tempfile
+assert os.path.isfile(&quot;csvstat.py&quot;), &quot;csvstat.py is missing&quot;
+missing = os.path.join(tempfile.mkdtemp(), &quot;missing.csv&quot;)
+r = subprocess.run([sys.executable, &quot;csvstat.py&quot;, missing], capture_output=True, timeout=30)
+assert r.returncode == 1, r.returncode
+assert r.stdout == b&quot;&quot;, repr(r.stdout)</code></pre>
+<h3>001-csv-profile-us1-invalid-input-exit</h3>
+<p>Measures FR-002 and FR-005: each invalid input (unterminated quote, wrong header, no data records, extra fields, extra column, non-integer value) exits 3 with empty standard output.</p>
+<pre><code>import os, subprocess, sys, tempfile
+assert os.path.isfile(&quot;csvstat.py&quot;), &quot;csvstat.py is missing&quot;
+cases = [
+    b&#x27;value\n&quot;1\n&#x27;,
+    b&quot;val\n1\n&quot;,
+    b&quot;value\n&quot;,
+    b&quot;value\n1,2\n&quot;,
+    b&quot;value,other\n1,2\n&quot;,
+    b&quot;value\n1\n1.5\n&quot;,
+]
+for i, data in enumerate(cases):
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, &quot;in.csv&quot;)
+    with open(p, &quot;wb&quot;) as f:
+        f.write(data)
+    r = subprocess.run([sys.executable, &quot;csvstat.py&quot;, p], capture_output=True, timeout=30)
+    assert r.returncode == 3, (i, data, r.returncode)
+    assert r.stdout == b&quot;&quot;, (i, data, repr(r.stdout))</code></pre>
+<h3>001-csv-profile-us1-integer-members</h3>
+<p>Measures FR-002: integers matching <code>-?[0-9]+</code> (negative, zero, and a value with a leading zero are listed members) are accepted and profiled.</p>
+<pre><code>import os, subprocess, sys, tempfile
+assert os.path.isfile(&quot;csvstat.py&quot;), &quot;csvstat.py is missing&quot;
+d = tempfile.mkdtemp()
+p = os.path.join(d, &quot;in.csv&quot;)
+with open(p, &quot;wb&quot;) as f:
+    f.write(b&quot;value\n-5\n0\n10\n&quot;)
+r = subprocess.run([sys.executable, &quot;csvstat.py&quot;, p], capture_output=True, timeout=30)
+assert r.returncode == 0, r.returncode
+assert r.stdout == b&quot;column,type,rows,nulls,distinct,min,max,sum,mean,median\nvalue,integer,3,0,3,-5,10,5,1.67,0.00\n&quot;, repr(r.stdout)</code></pre>
+<h3>001-csv-profile-us1-integer-non-members</h3>
+<p>Measures FR-002: values outside the set <code>-?[0-9]+</code> (leading plus, decimal point, exponent, leading space, non-ASCII digit, non-breaking space) are rejected with exit 3 and are not treated as integers.</p>
+<pre><code>import os, subprocess, sys, tempfile
+assert os.path.isfile(&quot;csvstat.py&quot;), &quot;csvstat.py is missing&quot;
+bad_values = [&quot;+5&quot;, &quot;1.0&quot;, &quot; 1&quot;, &quot;1e3&quot;, &quot;\u0661&quot;, &quot;\u00a01&quot;, &quot;--1&quot;]
+for v in bad_values:
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, &quot;in.csv&quot;)
+    with open(p, &quot;wb&quot;) as f:
+        f.write((&quot;value\n1\n&quot; + v + &quot;\n&quot;).encode(&quot;utf-8&quot;))
+    r = subprocess.run([sys.executable, &quot;csvstat.py&quot;, p], capture_output=True, timeout=30)
+    assert r.returncode == 3, (v, r.returncode)
+    assert r.stdout == b&quot;&quot;, (v, repr(r.stdout))</code></pre>
+<h3>001-csv-profile-us1-rounding</h3>
+<p>Measures FR-004: mean and median use exactly two decimals, rounded half away from zero (0.125 becomes 0.13 and -0.125 becomes -0.13, not banker&#x27;s rounding), and a median of 1.5 prints as 1.50.</p>
+<pre><code>import os, subprocess, sys, tempfile
+assert os.path.isfile(&quot;csvstat.py&quot;), &quot;csvstat.py is missing&quot;
+header = b&quot;column,type,rows,nulls,distinct,min,max,sum,mean,median\n&quot;
+cases = [
+    (b&quot;value\n1\n2\n&quot;, b&quot;value,integer,2,0,2,1,2,3,1.50,1.50\n&quot;),
+    (b&quot;value\n0\n0\n0\n0\n0\n0\n0\n1\n&quot;, b&quot;value,integer,8,0,2,0,1,1,0.13,0.00\n&quot;),
+    (b&quot;value\n-1\n0\n0\n0\n0\n0\n0\n0\n&quot;, b&quot;value,integer,8,0,2,-1,0,-1,-0.13,0.00\n&quot;),
+]
+for data, expected_row in cases:
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, &quot;in.csv&quot;)
+    with open(p, &quot;wb&quot;) as f:
+        f.write(data)
+    r = subprocess.run([sys.executable, &quot;csvstat.py&quot;, p], capture_output=True, timeout=30)
+    assert r.returncode == 0, (data, r.returncode)
+    assert r.stdout == header + expected_row, (data, repr(r.stdout))</code></pre>
+<h3>001-csv-profile-us1-distinct-integer-values</h3>
+<p>Measures FR-003: <code>distinct</code> counts distinct integer values rather than distinct text, so <code>1</code> and <code>01</code> count once, while <code>min</code>, <code>max</code>, <code>sum</code>, and the median use integer values.</p>
+<pre><code>import os, subprocess, sys, tempfile
+assert os.path.isfile(&quot;csvstat.py&quot;), &quot;csvstat.py is missing&quot;
+d = tempfile.mkdtemp()
+p = os.path.join(d, &quot;in.csv&quot;)
+with open(p, &quot;wb&quot;) as f:
+    f.write(b&quot;value\n1\n01\n2\n&quot;)
+r = subprocess.run([sys.executable, &quot;csvstat.py&quot;, p], capture_output=True, timeout=30)
+assert r.returncode == 0, r.returncode
+assert r.stdout == b&quot;column,type,rows,nulls,distinct,min,max,sum,mean,median\nvalue,integer,3,0,2,1,2,4,1.33,1.00\n&quot;, repr(r.stdout)</code></pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "format": "spec-kit",
+  "root": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261203.223051/speckit",
+  "code": null,
+  "pinned_at": "2026-12-03T22:31:22+00:00",
+  "digests": {
+    ".specify/memory/constitution.md": "464c506b3e02a4a038812eadf823f0f5a015488578b35bd8ebb8d6b1de67ac48",
+    "specs/001-csv-profile/plan.md": "c9c9e775550b95f36964740aacb1cac0598b9d9575d43655a9a016fc393c3fef",
+    "specs/001-csv-profile/spec.md": "094adda8d249a321ed6b8bb6cd6366ac725f27ad2b799f83b162e716e3c1205d"
+  },
+  "stack": {
+    "language": "python",
+    "storage": "none",
+    "source": "plan.md"
+  },
+  "features": [
+    {
+      "id": "001-csv-profile",
+      "directory": "001-csv-profile",
+      "files": [
+        "specs/001-csv-profile/spec.md",
+        "specs/001-csv-profile/plan.md"
+      ],
+      "stories": [
+        {
+          "number": 1,
+          "title": "Profile an integer column",
+          "priority": "P1"
+        }
+      ],
+      "tasks": [],
+      "prerequisites": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "001-csv-profile-us1",
+      "kind": "story",
+      "feature": "001-csv-profile",
+      "story": 1,
+      "implements": "speckit/001-csv-profile-us1.md",
+      "context": [
+        "specs/001-csv-profile/spec.md",
+        "specs/001-csv-profile/plan.md",
+        ".specify/memory/constitution.md"
+      ],
+      "source_tasks": [],
+      "depends": []
+    }
+  ],
+  "ledger": {
+    "001-csv-profile": {
+      "provides": [],
+      "consumes": [],
+      "routes": [],
+      "description": "Feature Specification: CSV Integer Profile",
+      "existing": {},
+      "source": "unresolved"
+    }
+  },
+  "obligations": [
+    {
+      "obligation": "001-csv-profile/FR-001",
+      "source": "specs/001-csv-profile/spec.md",
+      "text": "The CLI accepts exactly one positional argument, the path of a UTF-8 CSV file.",
+      "disposition": "automated",
+      "criteria": [
+        "001-csv-profile-us1#001-csv-profile-us1-arg-count"
+      ],
+      "nodes": [
+        "001-csv-profile-us1"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-csv-profile/FR-002",
+      "source": "specs/001-csv-profile/spec.md",
+      "text": "The file has exactly one column named `value`, followed by one or more integer records. Integers match `-?[0-9]+`.",
+      "disposition": "automated",
+      "criteria": [
+        "001-csv-profile-us1#001-csv-profile-us1-invalid-input-exit",
+        "001-csv-profile-us1#001-csv-profile-us1-integer-members",
+        "001-csv-profile-us1#001-csv-profile-us1-integer-non-members"
+      ],
+      "nodes": [
+        "001-csv-profile-us1"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-csv-profile/FR-003",
+      "source": "specs/001-csv-profile/spec.md",
+      "text": "On valid input the CLI writes the header `column,type,rows,nulls,distinct,min,max,sum,mean,median` followed by one CSV row. Fields are `value`, `integer`, row count, `0`, count of distinct integer values, minimum, maximum, sum, mean, and median.",
+      "disposition": "automated",
+      "criteria": [
+        "001-csv-profile-us1#001-csv-profile-us1-s1",
+        "001-csv-profile-us1#001-csv-profile-us1-distinct-integer-values"
+      ],
+      "nodes": [
+        "001-csv-profile-us1"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-csv-profile/FR-004",
+      "source": "specs/001-csv-profile/spec.md",
+      "text": "Mean and median use exactly two decimal places, rounded half away from zero. The other numerical fields are base-10 integers. Output uses LF line endings and ends in LF.",
+      "disposition": "automated",
+      "criteria": [
+        "001-csv-profile-us1#001-csv-profile-us1-s1",
+        "001-csv-profile-us1#001-csv-profile-us1-rounding"
+      ],
+      "nodes": [
+        "001-csv-profile-us1"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-csv-profile/FR-005",
+      "source": "specs/001-csv-profile/spec.md",
+      "text": "A missing or extra argument exits 2 with empty standard output. An unreadable file exits 1 with empty standard output. Invalid CSV, an incorrect header, no data records, extra fields, or a non-integer value exits 3 with empty standard output. Diagnostics go to standard error.",
+      "disposition": "automated",
+      "criteria": [
+        "001-csv-profile-us1#001-csv-profile-us1-arg-count",
+        "001-csv-profile-us1#001-csv-profile-us1-unreadable-exit",
+        "001-csv-profile-us1#001-csv-profile-us1-invalid-input-exit"
+      ],
+      "nodes": [
+        "001-csv-profile-us1"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-csv-profile/US1-S1",
+      "source": "specs/001-csv-profile/spec.md",
+      "text": "**Given** a CSV file with header `value` and rows `1`, `2`, and `3`, **When** the user runs `python csvstat.py FILE`, **Then** standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0, as FR-003 and FR-004 require:",
+      "disposition": "automated",
+      "criteria": [
+        "001-csv-profile-us1#001-csv-profile-us1-s1"
+      ],
+      "nodes": [
+        "001-csv-profile-us1"
+      ],
+      "questions": []
+    }
+  ],
+  "questions": [],
+  "revision_binding": {
+    "source_id": "c4a5fbeb0c9a266e7edf2dc553b878a4a9f194da57a0e52bcf9dbb6f0b2ae3fe",
+    "shared": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "owners": [
+      {
+        "node": "001-csv-profile-us1",
+        "path": "blueprint/speckit/001-csv-profile-us1.md",
+        "identity": "179bc1af-80fa-4a0b-80b1-d5f61cfcb15b",
+        "revision": 1,
+        "fingerprint": "cebb06acc7732e0e5aa45550dd4d5d42e40a140c452fdc7b07f96ad4cad6a5ad",
+        "artifact": "0e646b5f84747699d6421f30ce37628351356fa6803b593bc167525e6f892e59"
+      }
+    ],
+    "raw_id": "e2d7ebd8f3ed0a16b2dd21bf41decade7fe9ebbf6aa69900c03d0ea1ea0f1e70"
+  }
+}

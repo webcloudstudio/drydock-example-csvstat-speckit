@@ -1,0 +1,5 @@
+{"label": "INITIALIZED", "result": "pass", "at": "2026-12-03T22:30:51.408+00:00", "detail": "", "command": "drydock init CsvStat_speckit", "attempts": 1}
+{"label": "BUILT", "result": "pass", "at": "2026-12-03T22:32:41.761+00:00", "detail": "", "command": "drydock build CsvStat_speckit", "attempts": 1}
+{"label": "SCORE AC", "result": "pass", "at": "2026-12-03T22:32:44.574+00:00", "detail": "", "command": "drydock score ac CsvStat_speckit", "attempts": 1}
+{"label": "SCORE RELEASE", "result": "pass", "at": "2026-12-03T22:44:38.338+00:00", "detail": "", "command": "drydock score release CsvStat_speckit", "attempts": 1}
+{"state": "SCORE RELEASE", "result": "pass", "at": "2026-12-03T22:44:38.338+00:00", "attempts": 1}

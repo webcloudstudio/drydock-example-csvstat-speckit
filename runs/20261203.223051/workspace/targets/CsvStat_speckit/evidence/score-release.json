@@ -1,0 +1,103 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-12-03T22:44:38+00:00",
+  "target": "CsvStat_speckit",
+  "verdict": "PASSED",
+  "verdict_line": "CsvStat_speckit: PASSED \u2014 5 of 5",
+  "statement": "CsvStat_speckit: PASSED \u2014 5 of 5\n\n  001-csv-profile/FR-001  MET       csvstat.py main(): len(args) != 1 -> EXIT_USAGE; probe: one arg rc=0 with profile output; probe: zero args rc=2 stdout=b''; probe: two args rc=2 stdout=b''\n  001-csv-profile/FR-002  MET       csvstat.py:parse_integers header check: header != [HEADER_NAME]; csvstat.py: INTEGER_PATTERN = -?[0-9]+ with fullmatch; probe: 'Value' header rc=3; probe: header-only file rc=3 'no data records'; probe: '+1' rc=3 not an integer; probe: '1.5' rc=3 not an integer\n  001-csv-profile/FR-003  MET       csvstat.py OUTPUT_HEADER equals the spec header; csvstat.py profile() builds the fields in spec order with nulls fixed at \"0\"; probe: 1,2,3 -> value,integer,3,0,3,1,3,6,2.00,2.00; probe: -5,-5,10,-2 -> value,integer,4,0,3,-5,10,-2,-0.50,-3.50 (distinct, sum, mean and median verified by hand)\n  001-csv-profile/FR-004  MET       csvstat.py round_half_away_from_zero: floor(|v|*100 + 1/2) with sign applied afterwards; probe: 1,2 -> mean/median 1.50; probe: -1,-2 -> -1.50; probe: 0,0,-1 -> mean -0.33, median 0.00 (no negative zero); probe: 1,2,2 -> mean 1.67; probe: output has no \\r and ends with \\n\n  001-csv-profile/FR-005  MET       csvstat.py EXIT_USAGE=2, EXIT_UNREADABLE=1, EXIT_INVALID=3 and diagnostics via print(..., file=sys.stderr); probe: missing file rc=1 stdout=b'' with stderr message; probe: directory path rc=1 stdout=b''; probe: bad header, no records, zero bytes, extra field, non-integer, non-UTF-8, bad quote, blank line rc=3 stdout=b'' with stderr messages",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "python3",
+      "/home/barlo/projects/drydock/uat/CsvStat_speckit/grader/baseline.py",
+      "."
+    ],
+    "return_code": 0,
+    "duration_ms": 154,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "a459e5bc72d461f1",
+    "stdout": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\n6 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "001-csv-profile/FR-001",
+      "verdict": "MET",
+      "rationale": "The CLI accepts one positional path and rejects zero or two arguments with exit 2 and empty stdout.",
+      "evidence": [
+        "csvstat.py main(): len(args) != 1 -> EXIT_USAGE",
+        "probe: one arg rc=0 with profile output",
+        "probe: zero args rc=2 stdout=b''",
+        "probe: two args rc=2 stdout=b''"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-002",
+      "verdict": "MET",
+      "rationale": "The header must be exactly `value` and each record must be one field matching -?[0-9]+; an empty data section is rejected.",
+      "evidence": [
+        "csvstat.py:parse_integers header check: header != [HEADER_NAME]",
+        "csvstat.py: INTEGER_PATTERN = -?[0-9]+ with fullmatch",
+        "probe: 'Value' header rc=3",
+        "probe: header-only file rc=3 'no data records'",
+        "probe: '+1' rc=3 not an integer",
+        "probe: '1.5' rc=3 not an integer"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-003",
+      "verdict": "MET",
+      "rationale": "Valid input prints the exact ten-column header and one row with value, integer, row count, 0 nulls, distinct count, min, max, sum, mean and median.",
+      "evidence": [
+        "csvstat.py OUTPUT_HEADER equals the spec header",
+        "csvstat.py profile() builds the fields in spec order with nulls fixed at \"0\"",
+        "probe: 1,2,3 -> value,integer,3,0,3,1,3,6,2.00,2.00",
+        "probe: -5,-5,10,-2 -> value,integer,4,0,3,-5,10,-2,-0.50,-3.50 (distinct, sum, mean and median verified by hand)"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-004",
+      "verdict": "MET",
+      "rationale": "Mean and median print with exactly two decimals, integer fields are plain base-10, and output is LF-only and ends in LF.",
+      "evidence": [
+        "csvstat.py round_half_away_from_zero: floor(|v|*100 + 1/2) with sign applied afterwards",
+        "probe: 1,2 -> mean/median 1.50",
+        "probe: -1,-2 -> -1.50",
+        "probe: 0,0,-1 -> mean -0.33, median 0.00 (no negative zero)",
+        "probe: 1,2,2 -> mean 1.67",
+        "probe: output has no \\r and ends with \\n"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-005",
+      "verdict": "MET",
+      "rationale": "Each error class exits with the required code, writes nothing to stdout, and sends its diagnostic to stderr.",
+      "evidence": [
+        "csvstat.py EXIT_USAGE=2, EXIT_UNREADABLE=1, EXIT_INVALID=3 and diagnostics via print(..., file=sys.stderr)",
+        "probe: missing file rc=1 stdout=b'' with stderr message",
+        "probe: directory path rc=1 stdout=b''",
+        "probe: bad header, no records, zero bytes, extra field, non-integer, non-UTF-8, bad quote, blank line rc=3 stdout=b'' with stderr messages"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [],
+  "improvements": [
+    "The spec at specs/001-csv-profile/spec.md is not in the tree, so the criteria cannot be traced to a file in the repository; commit the spec alongside the code.",
+    "README.md does not document how to run the CLI or its exit codes; add a usage section that matches the module docstring.",
+    "No test covers the half-away-from-zero boundary (for example, a mean of 0.125 should print 0.13 and -0.125 should print -0.13); add one so FR-004's rounding rule is pinned by the suite."
+  ],
+  "identities": {
+    "code": "29a8c986650bd6e52604a62b2e50a713e6f15064",
+    "sea_trials": "a2555f0274cdb76da91e88413cea35b92bbd301870e9585ea6185100a344ee19",
+    "blueprint": {}
+  },
+  "execution_id": "20261203.223244.948Z-cedeba55"
+}
