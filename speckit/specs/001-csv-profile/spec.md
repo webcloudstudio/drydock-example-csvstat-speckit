@@ -8,7 +8,7 @@ A user profiles a single-column CSV file of integers.
 
 **Acceptance Scenarios**:
 
-1. **Given** a CSV file with header `value` and rows `1`, `2`, and `3`, **When** the user runs `python csvstat.py FILE`, **Then** standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0:
+1. **Given** a CSV file with header `value` and rows `1`, `2`, and `3`, **When** the user runs `python csvstat.py FILE`, **Then** standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0, as FR-003 and FR-004 require:
 
    ```text
    column,type,rows,nulls,distinct,min,max,sum,mean,median

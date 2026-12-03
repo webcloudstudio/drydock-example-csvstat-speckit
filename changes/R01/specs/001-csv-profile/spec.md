@@ -8,7 +8,7 @@ A user profiles a single-column CSV file of integers.
 
 **Acceptance Scenarios**:
 
-1. **Given** a CSV file with header `value` and rows `1`, `2`, and `3`, **When** the user runs `python csvstat.py FILE`, **Then** standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0:
+1. **Given** a CSV file with header `value` and rows `1`, `2`, and `3`, **When** the user runs `python csvstat.py FILE`, **Then** standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0, as FR-003 and FR-004 require:
 
    ```text
    column,type,rows,nulls,distinct,min,max,sum,mean,median
@@ -21,15 +21,15 @@ A user asks for the spread of the column, the maximum minus the minimum, without
 
 **Acceptance Scenarios**:
 
-1. **Given** a CSV file with header `value` and rows `-5`, `-2`, and `-9`, **When** the user runs `python csvstat.py --range FILE`, **Then** standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0:
+1. **Given** a CSV file with header `value` and rows `-5`, `-2`, and `-9`, **When** the user runs `python csvstat.py --range FILE`, **Then** standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0, as FR-006 requires:
 
    ```text
    column,type,rows,nulls,distinct,min,max,sum,mean,median,range
    value,integer,3,0,3,-9,-2,-16,-5.33,-5.00,7
    ```
 
-2. **Given** a CSV file with header `value` and the single row `5`, **When** the user runs `python csvstat.py FILE --range`, **Then** the report ends with the field `0` under the header field `range` and the exit code is 0.
-3. **Given** the same file, **When** the user runs `python csvstat.py FILE` without `--range`, **Then** the output is byte-identical to the User Story 1 report, with no `range` field.
+2. **Given** a CSV file with header `value` and the single row `5`, **When** the user runs `python csvstat.py FILE --range`, **Then** the report ends with the field `0` under the header field `range` and the exit code is 0, as FR-006 requires.
+3. **Given** the same file, **When** the user runs `python csvstat.py FILE` without `--range`, **Then** the output is byte-identical to the User Story 1 report, with no `range` field, as FR-006 requires.
 
 ## Requirements
 
