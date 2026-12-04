@@ -1,0 +1,258 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "init",
+        "CsvStat_speckit"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/workspace",
+      "elapsed_ms": 82,
+      "label": "01-init",
+      "returncode": 0,
+      "sequence": 1,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/01-init.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 586,
+        "path": "evidence/commands/01-init.stdout.log",
+        "sha256": "8ed45484928b37109eb563468c226ccb46c5371eaa6a73a71beff6b069d28b9c"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "speckit",
+        "CsvStat_speckit",
+        "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/speckit"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/workspace",
+      "elapsed_ms": 14693,
+      "label": "02-speckit",
+      "returncode": 0,
+      "sequence": 2,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/02-speckit.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 808,
+        "path": "evidence/commands/02-speckit.stdout.log",
+        "sha256": "3bbc10d3a096aaa88e3db595016c2549070ef358be4fc10893d8f61a627df57d"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "CsvStat_speckit"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/workspace",
+      "elapsed_ms": 125,
+      "label": "03-after-speckit-build-status",
+      "returncode": 0,
+      "sequence": 3,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/03-after-speckit-build-status.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 637,
+        "path": "evidence/commands/03-after-speckit-build-status.stdout.log",
+        "sha256": "a0446824221940ca593e3de992f4cac4d05c91d2e170b7499e0824160c9daa22"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "CsvStat_speckit"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/workspace",
+      "elapsed_ms": 98,
+      "label": "04-after-speckit-target-status",
+      "returncode": 0,
+      "sequence": 4,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/04-after-speckit-target-status.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 774,
+        "path": "evidence/commands/04-after-speckit-target-status.stdout.log",
+        "sha256": "f1fb69cd6d79dd08145a419367ef5464148749539c20a6af830f5f7d2d8060a6"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/workspace",
+      "elapsed_ms": 78,
+      "label": "05-after-speckit-workspace-status",
+      "returncode": 0,
+      "sequence": 5,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/05-after-speckit-workspace-status.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 653,
+        "path": "evidence/commands/05-after-speckit-workspace-status.stdout.log",
+        "sha256": "5c4830bd7d60c0827ec9f06d475e26d2901d005fb2bf0bb68cfac8a4cc52b6a8"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "CsvStat_speckit",
+        "--ready"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/workspace",
+      "elapsed_ms": 134,
+      "label": "06-initial-ready",
+      "returncode": 1,
+      "sequence": 6,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/06-initial-ready.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 52,
+        "path": "evidence/commands/06-initial-ready.stdout.log",
+        "sha256": "ac997158faa2d492e9a10c34a80a91cf8bd5ba89712f04a4951341364c7d62f7"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "CsvStat_speckit",
+        "--check"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/workspace",
+      "elapsed_ms": 111,
+      "label": "07-initial-unstarted-check",
+      "returncode": 1,
+      "sequence": 7,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/07-initial-unstarted-check.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 51,
+        "path": "evidence/commands/07-initial-unstarted-check.stdout.log",
+        "sha256": "4fdcf06539f2dd0339c81ae9ce40f72bddc706295a0a9523d136284e025556e3"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "diagnose",
+        "CsvStat_speckit",
+        "--apply"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/workspace",
+      "elapsed_ms": 18633,
+      "label": "08-initial-diagnose-1",
+      "returncode": 1,
+      "sequence": 8,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/08-initial-diagnose-1.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4550,
+        "path": "evidence/commands/08-initial-diagnose-1.stdout.log",
+        "sha256": "5235b988bed19173d45816c2a78cf6a19a802a55dacdd70a623e7753f14a6ccf"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "CsvStat_speckit"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/workspace",
+      "elapsed_ms": 63,
+      "label": "09-after-initial-build-build-status",
+      "returncode": 1,
+      "sequence": 9,
+      "stderr": {
+        "bytes": 1027,
+        "path": "evidence/commands/09-after-initial-build-build-status.stderr.log",
+        "sha256": "9977914766ade7b56079f18c8affc128928b2f805b2cee7cff6ed7c54a24dde1"
+      },
+      "stdout": {
+        "bytes": 73,
+        "path": "evidence/commands/09-after-initial-build-build-status.stdout.log",
+        "sha256": "2e91617181583c8728548249b351e0f7c25f0e62dbaa46f6f77a30fa14802c88"
+      }
+    }
+  ],
+  "llm_artifacts": [
+    {
+      "bytes": 6876,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261204.004317.708Z_csvstat_speckit_speckit_codex.prompt.md",
+      "sha256": "40be3054830565f470443feda20950ddba1ac8747e214a51047bb9f52d6a656f"
+    },
+    {
+      "bytes": 2305,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261204.004317.708Z_csvstat_speckit_speckit_codex.output.txt",
+      "sha256": "7e49fee6f5b42cd32196c805bb9a2479466e5638694e9622d569ee03bf0f89a6"
+    },
+    {
+      "bytes": 2806,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261204.004317.708Z_csvstat_speckit_speckit_codex.raw.jsonl",
+      "sha256": "d10df08451bca243ac3158e852141120239ef581832afea86ef0e9e9b03dac6f"
+    },
+    {
+      "bytes": 190,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261204.004317.708Z_csvstat_speckit_speckit_codex.llm.log",
+      "sha256": "3209fd67f6007b8397177238a0b22d0e5ab18dcbd9c37cff7e43896ffb07cb50"
+    },
+    {
+      "bytes": 2498,
+      "kind": "llm_execution_records",
+      "path": "evidence/llm.jsonl",
+      "sha256": "eadefd1cdcce41f5d6179dbbc06b277d9b2621f9f727760a1a5f1318f4b3feef"
+    }
+  ],
+  "schema_version": 1
+}

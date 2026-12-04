@@ -1,0 +1,214 @@
+{
+  "acceptance_status": "NOT_RUN",
+  "assertions": {
+    "defect_ownership_undetermined": 0,
+    "failed": 0,
+    "passed": 0,
+    "unverified": 0
+  },
+  "attestations": [],
+  "build_passes": 0,
+  "commands": [
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "init",
+        "CsvStat_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 82,
+      "label": "01-init",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/01-init.stderr.log",
+      "stdout_path": "evidence/commands/01-init.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "speckit",
+        "CsvStat_speckit",
+        "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.004317/speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 14693,
+      "label": "02-speckit",
+      "llm_executions": [
+        "20261204.004317.708Z-cec46777"
+      ],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/02-speckit.stderr.log",
+      "stdout_path": "evidence/commands/02-speckit.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "CsvStat_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 125,
+      "label": "03-after-speckit-build-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/03-after-speckit-build-status.stderr.log",
+      "stdout_path": "evidence/commands/03-after-speckit-build-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "CsvStat_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 98,
+      "label": "04-after-speckit-target-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/04-after-speckit-target-status.stderr.log",
+      "stdout_path": "evidence/commands/04-after-speckit-target-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 78,
+      "label": "05-after-speckit-workspace-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/05-after-speckit-workspace-status.stderr.log",
+      "stdout_path": "evidence/commands/05-after-speckit-workspace-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "CsvStat_speckit",
+        "--ready"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 134,
+      "label": "06-initial-ready",
+      "llm_executions": [],
+      "purpose": "Ask whether any story is ready to build (status --ready)",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/06-initial-ready.stderr.log",
+      "stdout_path": "evidence/commands/06-initial-ready.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "CsvStat_speckit",
+        "--check"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 111,
+      "label": "07-initial-unstarted-check",
+      "llm_executions": [],
+      "purpose": "Confirm nothing was left to build (status --check)",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/07-initial-unstarted-check.stderr.log",
+      "stdout_path": "evidence/commands/07-initial-unstarted-check.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "diagnose",
+        "CsvStat_speckit",
+        "--apply"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 18633,
+      "label": "08-initial-diagnose-1",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/08-initial-diagnose-1.stderr.log",
+      "stdout_path": "evidence/commands/08-initial-diagnose-1.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "CsvStat_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 63,
+      "label": "09-after-initial-build-build-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/09-after-initial-build-build-status.stderr.log",
+      "stdout_path": "evidence/commands/09-after-initial-build-build-status.stdout.log"
+    }
+  ],
+  "degraded": [
+    "initial: diagnosis did not restore progress"
+  ],
+  "elapsed_ms": 34058,
+  "environment": {
+    "drydock_version": "0.9.0",
+    "effort": "",
+    "finished_at": "2026-12-04T00:43:51.596350Z",
+    "git_commit": "aea7b8847555f992c1696180f0b8b83e7e9fb0ca",
+    "kit_revision": "452a7beb0d7731bb1bb42cab9b69ba273616039e12162e6a99b3b76b71c44c86",
+    "model": "gpt-6-luna",
+    "plan_model": "",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "provider": "codex",
+    "python_version": "3.12.13",
+    "requested_model": "gpt-6-luna",
+    "started_at": "2026-12-04T00:43:17.535330Z"
+  },
+  "error": "CsvStat_speckit: stopped at initial: diagnosis did not restore progress",
+  "evidence_dir": "evidence",
+  "execution_status": "ERROR",
+  "expected_verdict": "PASSED",
+  "fixture": "CsvStat_speckit",
+  "observed_verdict": "ERROR",
+  "output_dir": ".",
+  "release_verdict": "",
+  "resumed_from": "",
+  "run_id": "20261204.004317",
+  "score_exit_codes": {},
+  "status": "failed",
+  "stopped_at_step": 0,
+  "target": "CsvStat_speckit",
+  "usage": {
+    "cached_input_tokens": 11520,
+    "calls": 1,
+    "fresh_input_tokens": 5421,
+    "input_tokens": 16941,
+    "invalid_records": 0,
+    "llm_elapsed_ms": 14542,
+    "output_tokens": 633
+  }
+}

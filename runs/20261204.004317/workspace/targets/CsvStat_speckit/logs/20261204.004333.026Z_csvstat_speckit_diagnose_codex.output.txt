@@ -1,0 +1,19 @@
+### Root Cause
+
+INIT completed, but the run stalled before ANALYZE because the only story has two open blocking decisions for acceptance obligations that lack runnable criteria. The recorded obligations are “The CLI accepts exactly one positional argument, the path of a UTF-8 CSV file.” and “A missing or extra argument exits 2 with empty standard output.” The mechanism is that the Spec Kit story is marked `blocked/questions`, leaving no buildable frontier. This is a specification defect in `specs/001-csv-profile/spec.md`; its line is not recoverable from the run’s own record. That source is not among the amendable files, and the provided files do not contain enough specification to repair those criteria without guessing.
+
+### Details
+
+- `DECISIONS.json` (line not recoverable): open blocking decision `speckit-001-csv-profile-us1-uncovered-fr-001` records the positional-argument obligation without a runnable criterion.
+- `DECISIONS.json` (line not recoverable): open blocking decision `speckit-001-csv-profile-us1-uncovered-fr-005` records the required exit codes, empty stdout, and stderr diagnostics without a runnable criterion.
+- `MANIFEST.md:22`: the sole story is `state: blocked/questions`; Story build order says it provides no capabilities.
+- Run state: `stalled: no buildable frontier`; the stop records no live failure, and ANALYZE, PLAN, BUILD, and SCORE were not run.
+
+### Commander Feedback Requested
+
+- `speckit-001-csv-profile-us1-uncovered-fr-001`: clarify the positional-argument obligation in the original Spec Kit source and reconcile its binding.
+- `speckit-001-csv-profile-us1-uncovered-fr-005`: clarify the error-handling obligation in the original Spec Kit source and reconcile its binding.
+
+### Repair Proposal
+
+None. The required specification source is not listed as amendable, and the available amendable files cannot establish the missing acceptance criteria without inventing behavior.
