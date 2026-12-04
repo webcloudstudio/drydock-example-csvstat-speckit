@@ -1,0 +1,29 @@
+The application directory has only `pyproject.toml` and `.git`. No `csvstat.py`, no `sources/`, and no `COMPASS.md`. I'll check the toolchain next.The toolchain is present. The app is stdlib-only, so pytest is the only dependency to add, as a dev dependency through `uv`. I'll set up the environment first.The environment is set up, with pytest pinned in `uv.lock`. The exit 1 came from `cat .gitignore`, since there isn't one. Next I'll write the CLI.Now the test suite. It covers each declared acceptance assertion, plus boundary and error-path tests, and reads output back through the `csv` parser.Now I'll run the declared test command against the project environment.pytest picked up a parent `pyproject.toml` at `/home/barlo/projects/drydock/` that sets `--maxprocesses`, which this project doesn't have. I'll give this project its own pytest config so it becomes the rootdir.The failures share one cause: `Diagnostic` isn't an `Exception` subclass, so the `except` clause in `main` raises a `TypeError`. I'll fix that in the app.All 47 tests pass. I'll add a `.gitignore` so `.venv` and caches stay out of Git, then confirm the working tree state.RESULT: SUCCESS
+
+FILES CHANGED:
+- csvstat.py
+- tests/test_csvstat.py
+- pyproject.toml
+- uv.lock
+- .gitignore
+
+SUMMARY:
+- **`csvstat.py`** implements User Story 1 with the standard library only. It takes exactly one path argument, parses the CSV, and checks the `value` header and the `-?[0-9]+` integer pattern. It computes rows, nulls (always 0), distinct, min, max, sum, mean, and median using exact integer and `Fraction` arithmetic. Mean and median are rounded half away from zero to two decimals, and `-0.00` is never printed. Output is LF-terminated. Exit codes are 0 for success, 1 for an unreadable file, 2 for bad argument count, and 3 for invalid input. Diagnostics go to stderr.
+- **`tests/test_csvstat.py`** has 47 tests. They cover every declared acceptance scenario and assertion (S1–S3, rounding, two-decimal formatting, signed integers, rejected lookalike values, argument count, unreadable file, structure errors, distinct count, large integer, LF output). They also cover boundaries and error paths. Each test runs the CLI and reads stdout, stderr, and the exit status back.
+- **`pyproject.toml`** gets a `[tool.pytest.ini_options]` section with `testpaths = ["tests"]`. Without it, pytest picked up a parent `pyproject.toml` at `/home/barlo/projects/drydock/` that adds `--maxprocesses`. The dev dependency `pytest>=9.2.0` was added via `uv add --dev`, which also created `uv.lock`.
+- **`.gitignore`** excludes `.venv/`, `__pycache__/`, and `.pytest_cache/`.
+
+Checks run:
+- `.venv/bin/python -m pytest -q` → 47 passed (before the `.gitignore` was added).
+- `.venv/bin/pytest -q` → 47 passed (after it was added).
+- I did not run the Drydock acceptance runner itself. Its verdict is separate.
+
+Choices I made, since the spec doesn't settle them:
+- Invalid UTF-8 exits 3, since the file is readable but not valid CSV content. A blank line in the data also exits 3, because it has no integer field.
+- COMPASS.md was listed as missing, so I had no write-authorization guardrail beyond the step's own file list. I only touched the app root and `tests/`.
+- No `sources/` directory was present, so there were no staged assets to run.
+- I did not copy `check_environment.py`. The app has no third-party runtime imports, so the startup check doesn't apply. pytest is only a dev tool.
+
+<blueprint-decisions>
+[{"spec":"001-csv-profile-us1.md","severity":"Low","subject":"Exit code for invalid UTF-8 input","decision":"FR-005 assigns exit 1 to unreadable files and exit 3 to invalid CSV. I treated a file that is readable but not valid UTF-8 as invalid CSV and exit 3. Exit 1 would also be defensible. Is 3 acceptable, or should it change on replan?"}]
+</blueprint-decisions>

@@ -1,6 +1,0 @@
-2026-12-04T03:09:12.811697Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.030654/build/.drydock-candidates/511152f3-31a9-49a8-8cdb-77fa158f0b53/fb4b8da9-7625-40a0-8828-0fbabc7450c4/application/csvstat.py:
-        "value", "integer", str(count), "0", str(len(set(values),),),
-2026-12-04T03:09:36.853777Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.030654/build/.drydock-candidates/511152f3-31a9-49a8-8cdb-77fa158f0b53/fb4b8da9-7625-40a0-8828-0fbabc7450c4/application/csvstat.py:
-        "value", "integer", str(count), "0", str(len(set(values),),),
-2026-12-04T03:09:57.101020Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.030654/build/.drydock-candidates/511152f3-31a9-49a8-8cdb-77fa158f0b53/fb4b8da9-7625-40a0-8828-0fbabc7450c4/application/csvstat.py:
-        "value", "integer", str(count), "0", str(len(set(values),),),

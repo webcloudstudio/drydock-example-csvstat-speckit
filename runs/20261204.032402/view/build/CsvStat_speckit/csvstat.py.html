@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/CsvStat_speckit/csvstat.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/CsvStat_speckit/csvstat.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/CsvStat_speckit/csvstat.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;csvstat: profile a single-column CSV file of integers.
+
+Usage: python csvstat.py FILE
+
+Exit codes:
+  0  success; profile written to standard output
+  1  file unreadable
+  2  wrong number of arguments
+  3  invalid input (CSV syntax, header, no records, extra fields, non-integer)
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import csv
+import io
+import re
+import sys
+from fractions import Fraction
+
+EXIT_OK = 0
+EXIT_UNREADABLE = 1
+EXIT_USAGE = 2
+EXIT_INVALID = 3
+
+HEADER_NAME = &quot;value&quot;
+OUTPUT_HEADER = [&quot;column&quot;, &quot;type&quot;, &quot;rows&quot;, &quot;nulls&quot;, &quot;distinct&quot;, &quot;min&quot;, &quot;max&quot;, &quot;sum&quot;, &quot;mean&quot;, &quot;median&quot;]
+INTEGER_PATTERN = re.compile(r&quot;-?[0-9]+&quot;)
+
+
+class InvalidInput(Exception):
+    &quot;&quot;&quot;Raised when the CSV content violates the specification.&quot;&quot;&quot;
+
+
+class Profile:
+    &quot;&quot;&quot;Integer column profile. Numerical fields are exact integers or Fractions.&quot;&quot;&quot;
+
+    def __init__(self, rows: int, distinct: int, minimum: int, maximum: int,
+                 total: int, mean: Fraction, median: Fraction) -&gt; None:
+        self.rows = rows
+        self.distinct = distinct
+        self.minimum = minimum
+        self.maximum = maximum
+        self.total = total
+        self.mean = mean
+        self.median = median
+
+
+class Diagnostic(Exception):
+    &quot;&quot;&quot;Carries an exit code and a message for stderr.&quot;&quot;&quot;
+
+    def __init__(self, code: int, message: str) -&gt; None:
+        self.code = code
+        self.message = message
+
+
+def parse_values(text: str) -&gt; list[int]:
+    &quot;&quot;&quot;Parse CSV text with header `value` and one or more integer records.&quot;&quot;&quot;
+    try:
+        records = list(csv.reader(io.StringIO(text, newline=&quot;&quot;)))
+    except csv.Error as exc:
+        raise InvalidInput(f&quot;invalid CSV: {exc}&quot;) from exc
+
+    if not records:
+        raise InvalidInput(&quot;missing header&quot;)
+    header = records[0]
+    if header != [HEADER_NAME]:
+        raise InvalidInput(f&quot;header must be exactly one column named &#x27;{HEADER_NAME}&#x27;&quot;)
+    data = records[1:]
+    if not data:
+        raise InvalidInput(&quot;no data records&quot;)
+
+    values: list[int] = []
+    for line_no, record in enumerate(data, start=2):
+        if len(record) != 1:
+            raise InvalidInput(f&quot;line {line_no}: expected exactly one field, found {len(record)}&quot;)
+        field = record[0]
+        if not INTEGER_PATTERN.fullmatch(field):
+            raise InvalidInput(f&quot;line {line_no}: not an integer: {field!r}&quot;)
+        values.append(int(field))
+    return values
+
+
+def round_half_away(value: Fraction) -&gt; Fraction:
+    &quot;&quot;&quot;Round to two decimal places, halves away from zero, returning the scaled integer as Fraction.&quot;&quot;&quot;
+    scaled = abs(value) * 100
+    rounded = int(scaled + Fraction(1, 2))
+    return Fraction(rounded if value &gt;= 0 else -rounded, 100)
+
+
+def format_two_places(value: Fraction) -&gt; str:
+    &quot;&quot;&quot;Format a Fraction as X.XX, rounding half away from zero, never printing -0.00.&quot;&quot;&quot;
+    rounded = round_half_away(value)
+    if rounded == 0:
+        return &quot;0.00&quot;
+    sign = &quot;-&quot; if rounded &lt; 0 else &quot;&quot;
+    scaled = int(abs(rounded) * 100)
+    return f&quot;{sign}{scaled // 100}.{scaled % 100:02d}&quot;
+
+
+def build_profile(values: list[int]) -&gt; Profile:
+    &quot;&quot;&quot;Compute the profile for a non-empty list of integers.&quot;&quot;&quot;
+    if not values:
+        raise InvalidInput(&quot;no data records&quot;)
+    ordered = sorted(values)
+    count = len(ordered)
+    total = sum(ordered)
+    if count % 2 == 1:
+        median = Fraction(ordered[count // 2])
+    else:
+        median = Fraction(ordered[count // 2 - 1] + ordered[count // 2], 2)
+    return Profile(
+        rows=count,
+        distinct=len(set(ordered)),
+        minimum=ordered[0],
+        maximum=ordered[-1],
+        total=total,
+        mean=Fraction(total, count),
+        median=median,
+    )
+
+
+def render(profile: Profile) -&gt; str:
+    &quot;&quot;&quot;Render the profile as the exact two-line CSV output with LF endings.&quot;&quot;&quot;
+    row = [
+        HEADER_NAME,
+        &quot;integer&quot;,
+        str(profile.rows),
+        &quot;0&quot;,
+        str(profile.distinct),
+        str(profile.minimum),
+        str(profile.maximum),
+        str(profile.total),
+        format_two_places(profile.mean),
+        format_two_places(profile.median),
+    ]
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator=&quot;\n&quot;)
+    writer.writerow(OUTPUT_HEADER)
+    writer.writerow(row)
+    return buffer.getvalue()
+
+
+def profile_file(path: str) -&gt; str:
+    &quot;&quot;&quot;Read the file at path and return the rendered profile. Raises Diagnostic on failure.&quot;&quot;&quot;
+    try:
+        with open(path, &quot;rb&quot;) as handle:
+            raw = handle.read()
+    except OSError as exc:
+        raise Diagnostic(EXIT_UNREADABLE, f&quot;cannot read {path!r}: {exc.strerror or exc}&quot;) from exc
+
+    try:
+        text = raw.decode(&quot;utf-8&quot;)
+    except UnicodeDecodeError as exc:
+        raise Diagnostic(EXIT_INVALID, f&quot;invalid CSV: file is not valid UTF-8: {exc}&quot;) from exc
+
+    try:
+        values = parse_values(text)
+    except InvalidInput as exc:
+        raise Diagnostic(EXIT_INVALID, f&quot;invalid input: {exc}&quot;) from exc
+    return render(build_profile(values))
+
+
+def main(argv: list[str] | None = None) -&gt; int:
+    args = sys.argv[1:] if argv is None else argv
+    if len(args) != 1:
+        sys.stderr.write(&quot;usage: csvstat.py FILE\n&quot;)
+        return EXIT_USAGE
+    try:
+        output = profile_file(args[0])
+    except Diagnostic as diag:
+        sys.stderr.write(f&quot;csvstat: {diag.message}\n&quot;)
+        return diag.code
+    sys.stdout.write(output)
+    return EXIT_OK
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre></article>
+</main>
+</body>
+</html>
