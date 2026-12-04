@@ -1,0 +1,91 @@
+{
+  "applied": {
+    "c2b71a73-f071-4097-a7b4-7b8d4b7448f3": 1
+  },
+  "build_id": "44263af4-c86d-4920-b72f-e12bfdb90ff1",
+  "consumed_contracts": {
+    "c2b71a73-f071-4097-a7b4-7b8d4b7448f3": []
+  },
+  "directories": [
+    "tests"
+  ],
+  "files": {
+    "README.md": "6d16f550b7a73c1ced485cd7815f074a893cc085598f1d79cfefeea1d5f1c80e",
+    "csvstat.py": "07db6efbe2b1f2de41d03c4a1fa4a6bb24d052f812717da3cb53aaa89a68b99b",
+    "pyproject.toml": "3699a6cfb5bf5c6c8d2bae9a89be3f34d1b942003f392ecef17e4d9766855eaa",
+    "tests/test_csvstat.py": "88a7ff1038c52e2b9a560b2ede4011c4cabbf133dc2e8fced2273f25e0fb5924"
+  },
+  "last_passing_commit": "a3a82d8c2d9fa4697e358f4349be6c9bbe741b44",
+  "last_step": {
+    "application_commit": "a3a82d8c2d9fa4697e358f4349be6c9bbe741b44",
+    "consumed_contracts": {
+      "c2b71a73-f071-4097-a7b4-7b8d4b7448f3": []
+    },
+    "governing": [
+      {
+        "blueprint_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "core_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "criterion_id": "3af41a4d-a3e8-5989-86de-98b8896713dd",
+        "local_id": "001-csv-profile-us1-s1",
+        "revision_sha256": "020961fe17bd2ff42bfa842cf368f6f1d387dcc001285868f285daa9b146c767",
+        "source_commit": "8a755f8dd761c6ff92d2f1a6bd0566415909bd5f",
+        "source_path": "blueprint/speckit/001-csv-profile-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "core_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "criterion_id": "b33dd772-508d-5908-9f2b-3dc24eb68e09",
+        "local_id": "001-csv-profile-us1-s2",
+        "revision_sha256": "bec537fb2c568803727b5adb86d262b4b3b81ac65b7390ced207f10255c0c452",
+        "source_commit": "8a755f8dd761c6ff92d2f1a6bd0566415909bd5f",
+        "source_path": "blueprint/speckit/001-csv-profile-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "core_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "criterion_id": "932b8f0b-bb80-596e-9088-39d9f545bd17",
+        "local_id": "001-csv-profile-us1-s3",
+        "revision_sha256": "eef000d278a8f0b07e5d0b5cd8e8fa1a412c5b35af3a9b5cb1071d121f6906db",
+        "source_commit": "8a755f8dd761c6ff92d2f1a6bd0566415909bd5f",
+        "source_path": "blueprint/speckit/001-csv-profile-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "core_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "criterion_id": "0ec3cd19-a2d6-5dd0-8f38-7ba63ef157a0",
+        "local_id": "001-csv-profile-us1-argument-boundary",
+        "revision_sha256": "d0bd94301b256c08e02a7bd57b0db10ed881ff7b537c08c718e568babb5eb041",
+        "source_commit": "8a755f8dd761c6ff92d2f1a6bd0566415909bd5f",
+        "source_path": "blueprint/speckit/001-csv-profile-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "core_id": "c2b71a73-f071-4097-a7b4-7b8d4b7448f3",
+        "criterion_id": "b3d2487a-2e6d-51cd-8269-abcd45e5eb56",
+        "local_id": "001-csv-profile-us1-invalid-header-boundary",
+        "revision_sha256": "5be086ad58232203f8559afe0b2b9b6f242765091c615f27767d6744c7174fe5",
+        "source_commit": "8a755f8dd761c6ff92d2f1a6bd0566415909bd5f",
+        "source_path": "blueprint/speckit/001-csv-profile-us1.md",
+        "specification_revision": 1
+      }
+    ],
+    "operation_id": "aed01538-25dd-4aa1-b829-e75ab7d1dd24",
+    "supersessions": [],
+    "versions": {
+      "c2b71a73-f071-4097-a7b4-7b8d4b7448f3": 1
+    }
+  },
+  "publication_operation": "aed01538-25dd-4aa1-b829-e75ab7d1dd24",
+  "resources": {
+    ".venv": null,
+    "venv": null
+  },
+  "retired_criteria": [],
+  "schema_version": 1,
+  "speckit_accepted_source": "f3287938fb008a40263f86529bd998c9dbb700c2f8cbefbfed5c8f5d8c2d5642",
+  "workspace": "/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261204.225343/build/CsvStat_speckit"
+}

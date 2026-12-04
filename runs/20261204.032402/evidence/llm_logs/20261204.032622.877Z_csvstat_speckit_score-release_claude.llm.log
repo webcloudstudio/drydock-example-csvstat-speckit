@@ -1,3 +1,0 @@
-2026-12-03 22:26:22 EST  Calling CLAUDE/haiku (score release)...
-  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
-    elapsed=27.2s   provider=26.5s   turns=4   cached=48,345 (100% hit)   uncached=8   write 15,845   out=5,842   cost=$0.0066   tps=214.8

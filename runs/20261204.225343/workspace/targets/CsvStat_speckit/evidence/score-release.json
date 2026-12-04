@@ -1,0 +1,87 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-12-04T22:56:09+00:00",
+  "target": "CsvStat_speckit",
+  "verdict": "PASSED",
+  "verdict_line": "CsvStat_speckit: PASSED \u2014 5 of 5",
+  "statement": "CsvStat_speckit: PASSED \u2014 5 of 5\n\n  001-csv-profile/FR-001  MET       csvstat.py:52-55 checks that the argument count is exactly one; probe: zero and two arguments returned 2 with empty stdout; one path ran successfully\n  001-csv-profile/FR-002  MET       csvstat.py:25-39 validates the header, each single-field record, integer grammar, and nonempty data; probe: wrong and extra-column headers, empty data, extra fields, `+1`, and a non-ASCII digit returned 3\n  001-csv-profile/FR-003  MET       csvstat.py:12 defines the required output header; csvstat.py:42-50 builds the profile row in the required field order; probe: values -1 and 0 produced the expected counts, extrema, sum, mean, and median\n  001-csv-profile/FR-004  MET       csvstat.py:15-21 formats rational values to two decimals and rounds ties away from zero; csvstat.py:50 emits LF line endings and a final LF; probe: output for -1 and 0 contained -0.50 for both mean and median and ended in LF\n  001-csv-profile/FR-005  MET       csvstat.py:52-68 handles argument errors as 2, OSError as 1, and InvalidInput as 3; probe: no/extra arguments returned 2, a directory path returned 1, and invalid CSV cases returned 3; each had empty stdout and nonempty stderr",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "python3",
+      "/home/barlo/projects/drydock/uat/CsvStat_speckit/grader/baseline.py",
+      "."
+    ],
+    "return_code": 0,
+    "duration_ms": 104,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "df8aa1d8071e83cb",
+    "stdout": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\n6 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "001-csv-profile/FR-001",
+      "verdict": "MET",
+      "rationale": "The CLI rejects zero and two positional arguments with exit 2, and accepts one CSV path.",
+      "evidence": [
+        "csvstat.py:52-55 checks that the argument count is exactly one",
+        "probe: zero and two arguments returned 2 with empty stdout; one path ran successfully"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-002",
+      "verdict": "MET",
+      "rationale": "A one-column `value` CSV with integer records is accepted, while incorrect headers, empty data, extra fields, non-integers, and non-UTF-8-compatible integer input are rejected.",
+      "evidence": [
+        "csvstat.py:25-39 validates the header, each single-field record, integer grammar, and nonempty data",
+        "probe: wrong and extra-column headers, empty data, extra fields, `+1`, and a non-ASCII digit returned 3"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-003",
+      "verdict": "MET",
+      "rationale": "Valid input produces the specified header and a single row with the expected profile fields.",
+      "evidence": [
+        "csvstat.py:12 defines the required output header",
+        "csvstat.py:42-50 builds the profile row in the required field order",
+        "probe: values -1 and 0 produced the expected counts, extrema, sum, mean, and median"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-004",
+      "verdict": "MET",
+      "rationale": "The observed output uses two decimal places with negative half values rounded away from zero, integer fields in base 10, and LF-terminated lines.",
+      "evidence": [
+        "csvstat.py:15-21 formats rational values to two decimals and rounds ties away from zero",
+        "csvstat.py:50 emits LF line endings and a final LF",
+        "probe: output for -1 and 0 contained -0.50 for both mean and median and ended in LF"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-005",
+      "verdict": "MET",
+      "rationale": "The CLI returns the specified status codes with empty stdout for argument, file-read, and invalid-input errors, and writes diagnostics to stderr.",
+      "evidence": [
+        "csvstat.py:52-68 handles argument errors as 2, OSError as 1, and InvalidInput as 3",
+        "probe: no/extra arguments returned 2, a directory path returned 1, and invalid CSV cases returned 3; each had empty stdout and nonempty stderr"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [],
+  "improvements": [],
+  "identities": {
+    "code": "a3a82d8c2d9fa4697e358f4349be6c9bbe741b44",
+    "sea_trials": "f46cb1fc7b3b5b814cf5ccf78e1b3216891175d23a67c84fcfb70ab464cb4729",
+    "blueprint": {}
+  },
+  "execution_id": "20261204.225541.806Z-4003a3b4"
+}

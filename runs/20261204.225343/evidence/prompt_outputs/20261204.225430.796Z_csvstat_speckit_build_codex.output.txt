@@ -1,0 +1,11 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- csvstat.py
+- tests/test_csvstat.py
+
+SUMMARY:
+Implemented the integer CSV profiler with the specified output, exit codes, and rounding. `pytest -o addopts= -q` passed: 10 tests. Plain `pytest -q` could not run because the parent pytest config sets an unsupported `--maxprocesses=8` option.
+
+BLOCKERS:
+- `COMPASS.md` and `MANIFEST.md` were absent from the application directory.
