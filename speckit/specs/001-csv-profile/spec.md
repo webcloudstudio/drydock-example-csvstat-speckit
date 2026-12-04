@@ -15,6 +15,9 @@ A user profiles a single-column CSV file of integers.
    value,integer,3,0,3,1,3,6,2.00,2.00
    ```
 
+2. **Given** no argument, **When** the user runs `python csvstat.py`, **Then** the exit code is 2, standard output is empty, and standard error is not empty, as FR-001 and FR-005 require.
+3. **Given** a CSV file with header `value` and rows `4` and `1.5`, **When** the user runs `python csvstat.py FILE`, **Then** the exit code is 3, standard output is empty, and standard error is not empty, as FR-002 and FR-005 require.
+
 ## Requirements
 
 - **FR-001**: The CLI accepts exactly one positional argument, the path of a UTF-8 CSV file.

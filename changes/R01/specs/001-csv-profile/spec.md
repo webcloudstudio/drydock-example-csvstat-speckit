@@ -15,6 +15,9 @@ A user profiles a single-column CSV file of integers.
    value,integer,3,0,3,1,3,6,2.00,2.00
    ```
 
+2. **Given** no argument, **When** the user runs `python csvstat.py`, **Then** the exit code is 2, standard output is empty, and standard error is not empty, as FR-001 and FR-005 require.
+3. **Given** a CSV file with header `value` and rows `4` and `1.5`, **When** the user runs `python csvstat.py FILE`, **Then** the exit code is 3, standard output is empty, and standard error is not empty, as FR-002 and FR-005 require.
+
 ### User Story 2 - Report the range on request (Priority: P2)
 
 A user asks for the spread of the column, the maximum minus the minimum, without changing the default report.
@@ -30,6 +33,7 @@ A user asks for the spread of the column, the maximum minus the minimum, without
 
 2. **Given** a CSV file with header `value` and the single row `5`, **When** the user runs `python csvstat.py FILE --range`, **Then** the report ends with the field `0` under the header field `range` and the exit code is 0, as FR-006 requires.
 3. **Given** the same file, **When** the user runs `python csvstat.py FILE` without `--range`, **Then** the output is byte-identical to the User Story 1 report, with no `range` field, as FR-006 requires.
+4. **Given** no file argument, **When** the user runs `python csvstat.py --range`, **Then** the exit code is 2, standard output is empty, and standard error is not empty, as FR-007 requires.
 
 ## Requirements
 
