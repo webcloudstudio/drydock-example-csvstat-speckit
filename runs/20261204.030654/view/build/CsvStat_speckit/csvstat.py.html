@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/CsvStat_speckit/csvstat.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/CsvStat_speckit/csvstat.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/CsvStat_speckit/csvstat.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Print descriptive statistics for a one-column integer CSV file.&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import sys
+from pathlib import Path
+from typing import Sequence
+
+from check_environment import require_environment
+
+
+HEADER = &quot;column,type,rows,nulls,distinct,min,max,sum,mean,median&quot;
+INTEGER = re.compile(r&quot;-?[0-9]+\Z&quot;)
+
+
+class InvalidInput(ValueError):
+    &quot;&quot;&quot;The file is readable but does not match the supported CSV format.&quot;&quot;&quot;
+
+
+def _format_ratio_two_places(numerator: int, denominator: int) -&gt; str:
+    &quot;&quot;&quot;Format a rational number to two places, rounding ties away from zero.&quot;&quot;&quot;
+    negative = numerator &lt; 0
+    scaled, remainder = divmod(abs(numerator) * 100, denominator)
+    if remainder * 2 &gt;= denominator:
+        scaled += 1
+    sign = &quot;-&quot; if negative and scaled else &quot;&quot;
+    return f&quot;{sign}{scaled // 100}.{scaled % 100:02d}&quot;
+
+
+def profile(path: str | Path) -&gt; str:
+    &quot;&quot;&quot;Read and validate a CSV file, returning its two-line profile.&quot;&quot;&quot;
+    values: list[int] = []
+    try:
+        with open(path, &quot;r&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+            reader = csv.reader(source, strict=True)
+            try:
+                header = next(reader)
+            except StopIteration as exc:
+                raise InvalidInput(&quot;CSV must contain a value header and records&quot;) from exc
+            if header != [&quot;value&quot;]:
+                raise InvalidInput(&quot;CSV header must be exactly &#x27;value&#x27;&quot;)
+            for row in reader:
+                if len(row) != 1 or INTEGER.fullmatch(row[0]) is None:
+                    raise InvalidInput(&quot;Each record must contain one integer&quot;)
+                values.append(int(row[0]))
+    except (csv.Error, UnicodeError) as exc:
+        raise InvalidInput(&quot;Input is not valid UTF-8 CSV&quot;) from exc
+    if not values:
+        raise InvalidInput(&quot;CSV must contain at least one integer record&quot;)
+
+    ordered = sorted(values)
+    count = len(values)
+    middle = count // 2
+    median_numerator = ordered[middle] if count % 2 else ordered[middle - 1] + ordered[middle]
+    median_denominator = 1 if count % 2 else 2
+    fields = (
+        &quot;value&quot;, &quot;integer&quot;, str(count), &quot;0&quot;, str(len(set(values))),
+        str(ordered[0]), str(ordered[-1]), str(sum(values)),
+        _format_ratio_two_places(sum(values), count),
+        _format_ratio_two_places(median_numerator, median_denominator),
+    )
+    return HEADER + &quot;\n&quot; + &quot;,&quot;.join(fields) + &quot;\n&quot;
+
+
+def main(argv: Sequence[str] | None = None) -&gt; int:
+    if not require_environment():
+        return 1
+    parser = argparse.ArgumentParser(description=&quot;Profile a single integer CSV column.&quot;)
+    parser.add_argument(&quot;file&quot;, help=&quot;path to a UTF-8 CSV file&quot;)
+    args = parser.parse_args(argv)
+    try:
+        output = profile(args.file)
+    except OSError as exc:
+        print(f&quot;Unable to read input file: {exc}&quot;, file=sys.stderr)
+        return 1
+    except InvalidInput as exc:
+        print(f&quot;Invalid CSV input: {exc}&quot;, file=sys.stderr)
+        return 3
+    sys.stdout.write(output)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: CsvStat_speckit
+scope: entire project
+frontier: 001-csv-profile-us1
+git: baseline application 2879668aa912
+git: baseline CsvStat_speckit e78e4e00e2cd
+
+BLOCK block-1  name="Block 1 · Service"  calls_max=7
+  story=001-csv-profile-us1  "001-csv-profile US1: Profile an integer column"
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-1 | speckit/001-csv-profile-us1.md | call=1 | app=a99eede9de37 target=85ac0fae3f29
+    result=ok  rc=0  execution=20261204.030728.978Z-3191fc3b
+    status  5/5 checks passed
+      story=001-csv-profile-us1  5/5 checks passed
+        check=37fc7b83-8dc0-5004-827e-1a3d33c0ab34  PASS
+        check=47eb5a63-ef3a-5b8d-8eed-ec9f3909b9a2  PASS
+        check=b593a05a-abdd-5614-83d3-513f2463499a  PASS
+        check=a118d1cf-d6ea-538f-8f73-411bf9e9a113  PASS
+        check=9f893505-f5fe-509c-b52f-000e84e1b780  PASS
+git: block-1 | speckit/001-csv-profile-us1.md | call=1 | app=unchanged target=f124de439b31
+
+  DONE  story=001-csv-profile-us1  state=closed/implemented  execution=20261204.030728.978Z-3191fc3b  elapsed=2m56s
+git: block-1 | speckit/001-csv-profile-us1.md | step_completed | app=unchanged target=45118ec93535
+git: build complete application 279d834919b0
+git: build complete CsvStat_speckit 2c0d4be7df7e
+cleanup: removed 1 temporary build working copy
+
+result: 1 built, 0 failed, 0 unchanged
+elapsed: 2 minutes 58 seconds
+time: agent 2m46s (1 calls) · checks 12s (4 runs, 20 checks) · other 0s

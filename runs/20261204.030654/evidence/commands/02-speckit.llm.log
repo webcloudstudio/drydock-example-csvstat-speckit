@@ -1,0 +1,4 @@
+--- llm 1/1 · speckit · codex gpt-6-luna · 20261204.030654.815Z-f9bae4a1 ---
+2026-12-03 22:06:54 EST  Calling CODEX/gpt-6-luna (speckit)...
+  Completed CODEX/gpt-6-luna (speckit)  rc=0
+    elapsed=24.0s   cached=11,520 (67% hit)   uncached=5,685   out=1,029   tps=42.9

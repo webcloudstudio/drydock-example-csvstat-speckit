@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261204.030654.815Z_csvstat_speckit_speckit_codex.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261204.030654.815Z_csvstat_speckit_speckit_codex.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261204.030654.815Z_csvstat_speckit_speckit_codex.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>Agent for: Spec Kit acceptance authoring</h1>
+<p>You write acceptance criteria for one execution node of an application built from Spec Kit specifications. The sources below are authoritative. You do not see the application code and must not assume any behavior the sources do not state.</p>
+<h2>Rules</h2>
+<ul><li>Write one criterion for every source scenario listed in the Job, using exactly the id given.</li></ul>
+<p>Translate the Given/When/Then into an executable check; keep its meaning unchanged.</p>
+<ul><li>Add Drydock criteria for boundaries, error handling, dependencies and integration that the</li></ul>
+<p>sources imply. Their ids start with the node prefix and do not end in <code>-s&lt;number&gt;</code>. Never invent a product requirement; every added criterion cites the source requirement it measures (<code>FR-001</code>, <code>SC-002</code>, a scenario id) in its Intent.</p>
+<ul><li>Write at least one such added criterion for every node. It measures a boundary, error or</li></ul>
+<p>interaction that no scenario criterion measures. A copy of a scenario check, an import-only check or a constant assertion does not count.</p>
+<ul><li>When a requirement defines a closed set or an exhaustive definition (&quot;Whitespace is space,</li></ul>
+<p>tab and line feed&quot;, &quot;status is one of open or closed&quot;), measure both sides: one criterion shows a listed member is accepted, and another shows a plausible value outside the set (a non-breaking space, an unlisted status) is not treated as a member. Testing listed members alone passes a broader implementation the requirement excludes.</p>
+<ul><li>Take every interface name (command, option, route, module, function, table) from the interface</li></ul>
+<p>ledger or the sources. When neither names it, state that in the Intent and assert observable behavior only.</p>
+<ul><li>A foundation, polish or integration node still needs runnable criteria for the work it owns.</li><li>Each criterion runs from the application root with Python&#x27;s standard library plus the</li></ul>
+<p>application. It must fail when the behavior is absent and must not swallow its own assertion.</p>
+<ul><li>An exit status or empty output that the runtime itself produces when the application file is</li></ul>
+<p>missing does not show the behavior. Python exits 2 with empty standard output when it cannot open its script, which matches a usage-error exit 2. A criterion that runs an entry file first asserts that file exists (<code>assert os.path.isfile(&quot;&lt;entry file&gt;&quot;)</code>), then asserts the exit status.</p>
+<ul><li>When <code>DATABASE.md</code> is supplied and this node reads or writes stored data, add a</li></ul>
+<p><code>## Database Interface</code> section citing the operations it uses, one line each: <code>- `FEATURE-DOMAIN-001` — read: &lt;operation&gt; - supplies: `a`, `b` - returns: `c`</code>.</p>
+<h2>Output</h2>
+<p>Return only Markdown in this form; no commentary before or after.</p>
+<h2>Programmatic Acceptance</h2>
+<h3>&lt;criterion-id&gt;</h3>
+<p>&lt;Intent: one sentence naming the source requirement or scenario it measures.&gt;</p>
+<pre><code>&lt;executable check&gt;</code></pre>
+<h2>Job</h2>
+<ul><li>Node: <code>001-csv-profile-us1</code> (story) — 001-csv-profile US1: Profile an integer column</li><li>Criterion id prefix: <code>001-csv-profile-us1-</code></li><li>Source scenarios (one criterion each, with exactly this id):<ul><li><code>001-csv-profile-us1-s1</code>: <strong>Given</strong> a CSV file with header <code>value</code> and rows <code>1</code>, <code>2</code>, and <code>3</code>, <strong>When</strong> the user runs <code>python csvstat.py FILE</code>, <strong>Then</strong> standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0, as FR-003 and FR-004 require:</li><li><code>001-csv-profile-us1-s2</code>: <strong>Given</strong> no argument, <strong>When</strong> the user runs <code>python csvstat.py</code>, <strong>Then</strong> the exit code is 2, standard output is empty, and standard error is not empty, as FR-001 and FR-005 require.</li><li><code>001-csv-profile-us1-s3</code>: <strong>Given</strong> a CSV file with header <code>value</code> and rows <code>4</code> and <code>1.5</code>, <strong>When</strong> the user runs <code>python csvstat.py FILE</code>, <strong>Then</strong> the exit code is 3, standard output is empty, and standard error is not empty, as FR-002 and FR-005 require.</li></ul></li><li>Feature obligations (cite the id in the Intent of a criterion that covers it):<ul><li><code>FR-001</code>: The CLI accepts exactly one positional argument, the path of a UTF-8 CSV file.</li><li><code>FR-002</code>: The file has exactly one column named <code>value</code>, followed by one or more integer records. Integers match <code>-?[0-9]+</code>.</li><li><code>FR-003</code>: On valid input the CLI writes the header <code>column,type,rows,nulls,distinct,min,max,sum,mean,median</code> followed by one CSV row. Fields are <code>value</code>, <code>integer</code>, row count, <code>0</code>, count of distinct integer values, minimum, maximum, sum, mean, and median.</li><li><code>FR-004</code>: Mean and median use exactly two decimal places, rounded half away from zero. The other numerical fields are base-10 integers. Output uses LF line endings and ends in LF.</li><li><code>FR-005</code>: A missing or extra argument exits 2 with empty standard output. An unreadable file exits 1 with empty standard output. Invalid CSV, an incorrect header, no data records, extra fields, or a non-integer value exits 3 with empty standard output. Diagnostics go to standard error.</li></ul></li><li>Interface ledger (take every name from here; never guess one):</li></ul>
+<pre><code>{
+  &quot;provides&quot;: [],
+  &quot;consumes&quot;: [],
+  &quot;routes&quot;: [],
+  &quot;description&quot;: &quot;Feature Specification: CSV Integer Profile&quot;,
+  &quot;existing&quot;: {},
+  &quot;source&quot;: &quot;unresolved&quot;
+}</code></pre>
+<h2>Sources</h2>
+<p>&lt;source path=&quot;specs/001-csv-profile/spec.md&quot;&gt;</p>
+<h1>Feature Specification: CSV Integer Profile</h1>
+<h2>User Scenarios &amp; Testing</h2>
+<h3>User Story 1 - Profile an integer column (Priority: P1)</h3>
+<p>A user profiles a single-column CSV file of integers.</p>
+<p><strong>Acceptance Scenarios</strong>:</p>
+<ol><li><strong>Given</strong> a CSV file with header <code>value</code> and rows <code>1</code>, <code>2</code>, and <code>3</code>, <strong>When</strong> the user runs <code>python csvstat.py FILE</code>, <strong>Then</strong> standard output is exactly the following two lines with a final newline, standard error is empty, and the exit code is 0, as FR-003 and FR-004 require:</li></ol>
+<pre><code>   column,type,rows,nulls,distinct,min,max,sum,mean,median
+   value,integer,3,0,3,1,3,6,2.00,2.00</code></pre>
+<ol><li><strong>Given</strong> no argument, <strong>When</strong> the user runs <code>python csvstat.py</code>, <strong>Then</strong> the exit code is 2, standard output is empty, and standard error is not empty, as FR-001 and FR-005 require.</li><li><strong>Given</strong> a CSV file with header <code>value</code> and rows <code>4</code> and <code>1.5</code>, <strong>When</strong> the user runs <code>python csvstat.py FILE</code>, <strong>Then</strong> the exit code is 3, standard output is empty, and standard error is not empty, as FR-002 and FR-005 require.</li></ol>
+<h2>Requirements</h2>
+<ul><li><strong>FR-001</strong>: The CLI accepts exactly one positional argument, the path of a UTF-8 CSV file.</li><li><strong>FR-002</strong>: The file has exactly one column named <code>value</code>, followed by one or more integer records. Integers match <code>-?[0-9]+</code>.</li><li><strong>FR-003</strong>: On valid input the CLI writes the header <code>column,type,rows,nulls,distinct,min,max,sum,mean,median</code> followed by one CSV row. Fields are <code>value</code>, <code>integer</code>, row count, <code>0</code>, count of distinct integer values, minimum, maximum, sum, mean, and median.</li><li><strong>FR-004</strong>: Mean and median use exactly two decimal places, rounded half away from zero. The other numerical fields are base-10 integers. Output uses LF line endings and ends in LF.</li><li><strong>FR-005</strong>: A missing or extra argument exits 2 with empty standard output. An unreadable file exits 1 with empty standard output. Invalid CSV, an incorrect header, no data records, extra fields, or a non-integer value exits 3 with empty standard output. Diagnostics go to standard error.</li></ul>
+<p>&lt;/source&gt;</p>
+<p>&lt;source path=&quot;specs/001-csv-profile/plan.md&quot;&gt;</p>
+<h1>Implementation Plan: CSV Integer Profile</h1>
+<h2>Technical Context</h2>
+<p><strong>Language/Version</strong>: Python 3.11 <strong>Storage</strong>: N/A <strong>Project Type</strong>: single</p>
+<p>Create <code>csvstat.py</code> at the application root. Use only the standard library. Read input as UTF-8 CSV. Do not read or depend on the grader or fixture files. &lt;/source&gt;</p>
+<p>&lt;source path=&quot;.specify/memory/constitution.md&quot;&gt;</p>
+<h1>Constitution</h1>
+<p>Use Python 3.11 or newer and the Python standard library. The application is a command-line tool. Do not modify the independent grader or its fixtures. &lt;/source&gt;</p></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "criteria": [
+    {
+      "id": "001-csv-profile/FR-001",
+      "verdict": "MET",
+      "rationale": "The CLI accepts one CSV path and rejects missing or extra arguments with exit code 2, empty stdout, and a diagnostic on stderr.",
+      "evidence": ["csvstat.py:55-57 adds one positional `file` argument", "probe: missing and extra argument cases both returned 2 with empty stdout"]
+    },
+    {
+      "id": "001-csv-profile/FR-002",
+      "verdict": "MET",
+      "rationale": "The implementation validates the exact `value` header and accepts only one or more records matching `-?[0-9]+`.",
+      "evidence": ["csvstat.py:20 defines the integer pattern", "csvstat.py:37-42 checks the exact header and each one-field integer row", "probe: bad header, extra field, plus sign, and empty data each returned 3"]
+    },
+    {
+      "id": "001-csv-profile/FR-003",
+      "verdict": "MET",
+      "rationale": "A valid two-record input produced the required header and one statistics row with the expected counts and values.",
+      "evidence": ["csvstat.py:17 defines the required header", "csvstat.py:52-56 builds the statistics row", "probe: `value\\n-2\\n-1\\n` produced the expected two-line profile"]
+    },
+    {
+      "id": "001-csv-profile/FR-004",
+      "verdict": "MET",
+      "rationale": "The output uses two decimal places, rounds the tested averages correctly, and ends each row with LF.",
+      "evidence": ["csvstat.py:25-31 rounds rational values to two places with ties away from zero", "probe: output ended in LF and reported `-1.50` for the negative tie case"]
+    },
+    {
+      "id": "001-csv-profile/FR-005",
+      "verdict": "MET",
+      "rationale": "Argument errors, unreadable input, and invalid CSV cases returned the specified codes with empty stdout and stderr diagnostics.",
+      "evidence": ["csvstat.py:58-69 maps unreadable files to 1 and invalid input to 3", "probe: missing and extra arguments returned 2; missing file returned 1; malformed UTF-8, header, empty data, extra field, and non-integer each returned 3"]
+    }
+  ],
+  "improvements": []
+}

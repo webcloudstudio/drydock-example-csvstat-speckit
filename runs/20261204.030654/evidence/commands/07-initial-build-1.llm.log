@@ -1,0 +1,4 @@
+--- llm 1/1 · build · codex gpt-6-luna · 20261204.030728.978Z-3191fc3b ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=2m 45.8s   cached=458,496 (88% hit)   uncached=60,290   out=6,640   tps=40.1
+  tokens: cached=458,496 (88% hit) · uncached=60,290 · out=6,640
