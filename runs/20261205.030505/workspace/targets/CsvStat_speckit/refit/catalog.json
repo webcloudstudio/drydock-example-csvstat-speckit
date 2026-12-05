@@ -1,0 +1,24 @@
+{
+  "blueprints": {
+    "c439b263-5864-4cd5-96ba-5da9165c6137": {
+      "core_id": "c439b263-5864-4cd5-96ba-5da9165c6137",
+      "lifecycle": "Active",
+      "path": "blueprint/speckit/001-csv-profile-us1.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "d93520eb5ae53d13ca7e185e5bb2a2b543446a5e585356ea151caeafa4454336"
+    }
+  },
+  "ownership": {
+    "c439b263-5864-4cd5-96ba-5da9165c6137": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/speckit/001-csv-profile-us1.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,15 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-04 22:06:34 EST  Calling CODEX/gpt-6-luna (score release)...
+  Completed CODEX/gpt-6-luna (score release)  rc=0
+
+CsvStat_speckit: PASSED — 5 of 5
+
+  001-csv-profile/FR-001  MET       csvstat.py: main defines one positional `file` argument; probe: missing and extra arguments both exited 2 with empty stdout
+  001-csv-profile/FR-002  MET       csvstat.py: profile checks header equals `["value"]` and validates each record; probe: bad header, extra fields, `1.5`, `+1`, `--1`, and Unicode digit each exited 3
+  001-csv-profile/FR-003  MET       csvstat.py: profile assembles the required header and statistics row; probe: input `-1, 0` produced rows=2, distinct=2, min=-1, max=0, sum=-1
+  001-csv-profile/FR-004  MET       csvstat.py: _format_ratio rounds ties away from zero and profile appends LF; probe: mean and median were `-0.50`; output ended in LF
+  001-csv-profile/FR-005  MET       csvstat.py: main maps argument errors, OSError, and InvalidCsv to the required exit codes; probe: missing/extra argument exited 2, missing file exited 1, invalid inputs exited 3; all had empty stdout and nonempty stderr
+
+Scorecard: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/evidence/score-release.json
+Target - committed project workspace git store

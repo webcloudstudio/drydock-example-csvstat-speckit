@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/CsvStat_speckit/csvstat.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/CsvStat_speckit/csvstat.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/CsvStat_speckit/csvstat.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Profile a single integer column in a CSV file.&quot;&quot;&quot;
+
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+
+HEADER = &quot;column,type,rows,nulls,distinct,min,max,sum,mean,median&quot;
+
+
+class InvalidCsv(ValueError):
+    &quot;&quot;&quot;Raised when the input does not match the supported CSV shape.&quot;&quot;&quot;
+
+
+def _format_ratio(numerator: int, denominator: int) -&gt; str:
+    &quot;&quot;&quot;Format a rational number to two places, rounding ties away from zero.&quot;&quot;&quot;
+    sign = &quot;-&quot; if numerator &lt; 0 else &quot;&quot;
+    scaled, remainder = divmod(abs(numerator) * 100, denominator)
+    if remainder * 2 &gt;= denominator:
+        scaled += 1
+    return f&quot;{sign}{scaled // 100}.{scaled % 100:02d}&quot;
+
+
+def profile(path: Path) -&gt; str:
+    &quot;&quot;&quot;Return the two-line CSV profile for *path*.&quot;&quot;&quot;
+    try:
+        stream = path.open(&quot;r&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;)
+    except OSError:
+        raise
+    with stream:
+        try:
+            reader = csv.reader(stream, strict=True)
+            if next(reader, None) != [&quot;value&quot;]:
+                raise InvalidCsv(&quot;expected a single &#x27;value&#x27; column&quot;)
+            values: list[int] = []
+            for row in reader:
+                if len(row) != 1 or not row[0] or not row[0].isascii() or not row[0].lstrip(&quot;-&quot;).isdigit() or row[0].startswith(&quot;--&quot;):
+                    raise InvalidCsv(&quot;records must contain one integer&quot;)
+                values.append(int(row[0]))
+        except (csv.Error, UnicodeError) as exc:
+            raise InvalidCsv(&quot;invalid CSV input&quot;) from exc
+    if not values:
+        raise InvalidCsv(&quot;at least one integer record is required&quot;)
+
+    ordered = sorted(values)
+    count = len(values)
+    middle = count // 2
+    if count % 2:
+        median_numerator, median_denominator = ordered[middle], 1
+    else:
+        median_numerator = ordered[middle - 1] + ordered[middle]
+        median_denominator = 2
+    total = sum(values)
+    mean = _format_ratio(total, count)
+    median = _format_ratio(median_numerator, median_denominator)
+    row = f&quot;value,integer,{count},0,{len(set(values))},{ordered[0]},{ordered[-1]},{total},{mean},{median}&quot;
+    return f&quot;{HEADER}\n{row}\n&quot;
+
+
+def main(argv: list[str] | None = None) -&gt; int:
+    parser = argparse.ArgumentParser(description=&quot;Profile a one-column integer CSV file&quot;)
+    parser.add_argument(&quot;file&quot;, type=Path)
+    args = parser.parse_args(argv)
+    try:
+        output = profile(args.file)
+    except OSError as exc:
+        print(f&quot;csvstat: cannot read file: {exc}&quot;, file=sys.stderr)
+        return 1
+    except InvalidCsv as exc:
+        print(f&quot;csvstat: invalid input: {exc}&quot;, file=sys.stderr)
+        return 3
+    sys.stdout.write(output)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</pre></article>
+</main>
+</body>
+</html>

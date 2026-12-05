@@ -1,0 +1,22 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit
+  Name            CsvStat_speckit
+  Description     CSV Integer Profile
+  Phase           Loop
+  State           1 closed/implemented
+  Build evidence  Build 5d9ea789-6b8c-479f-9a08-e6b30fb8f549: passing=6a464ce15648ec12f4667f22792df311cbca2cc7 applied=1 superseded=0 workspace=/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/build/CsvStat_speckit
+  Build evidence  Criteria: terminal=0; executions=8
+  Build evidence  Measurement: 12 criterion runs; unknown=0; coverage is a lower bound
+  Build evidence  Coverage dimensions: child_processes=partial, file_writes=partial, native=unavailable, python=observed, services=unknown, threads=observed
+  Build evidence  Core c439b263-5864-4cd5-96ba-5da9165c6137: active measured radius=55; build=5d9ea789-6b8c-479f-9a08-e6b30fb8f549
+  Metadata        built · complete
+  Sources         0 imported · 1 authored blueprint files
+  Blueprint       ✓  0 errors · 0 warnings
+  Plan            1 closed/implemented
+  Frontier        (none)
+  Workflow        2 steps
+                  Initialize         complete at 2026-12-05T03:05:06.058+00:00
+                  Build              complete at 2026-12-05T03:06:31.657+00:00
+  Next step       drydock refit CsvStat_speckit BOTH <Scope> <Change>

@@ -1,0 +1,18 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Build report: CsvStat_speckit
+  evidence: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/evidence
+  usage:    /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/logs/llm.jsonl
+
+  Blueprint acceptance (last `score ac`): PASS 4  FAIL 0  UNVERIFIED 0  PREPASSED 0  (4 AC)
+
+  Block                Build AC  Calls   Cached  Uncached    Hit  Output  Time
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ Block 1 · Service       4/4      1  152,960    22,973  86.9%   2,539   57s
+  ────────────────────────────────────────────────────────────────────────────
+  TOTAL                     4/4      1  152,960    22,973  86.9%   2,539   57s
+
+  Blocks: 1/1 verified · 1 on first call · 0 repaired
+  Model:  gpt-6-luna
+  Tokens: 152,960 cached · 22,973 uncached · 2,539 out
+

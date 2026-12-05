@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "2bb4ac0a-0b85-5af8-a988-97cd6bd14486": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "7617bc0767036d76d0f5c807fdf32ea713216343bdc970502b08ad0b08fa05be",
+      "updated_at": "2026-12-05T03:05:31+00:00",
+      "detail": ""
+    },
+    "a786d8ee-65f9-50dd-a7a0-5185a9e68082": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "91e8830255cb937ceae87b01c43bbb26bafd05192bd8562fb36596324aa956ea",
+      "updated_at": "2026-12-05T03:05:31+00:00",
+      "detail": ""
+    },
+    "c2507c02-2d23-5ae2-9037-b561728e5e9c": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "00bbc9ce600ccdc3139c12b8acd137572eca81a53e30933f0495c85306c94981",
+      "updated_at": "2026-12-05T03:05:31+00:00",
+      "detail": ""
+    },
+    "c674d411-357b-5f42-beae-a78b890fc060": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "05e36e5369681df628460ac6e58e4ba727562a2b7df50153558ea73b99eee9a9",
+      "updated_at": "2026-12-05T03:05:31+00:00",
+      "detail": ""
+    }
+  }
+}

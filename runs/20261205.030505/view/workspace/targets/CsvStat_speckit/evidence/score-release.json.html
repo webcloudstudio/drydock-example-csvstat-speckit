@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/CsvStat_speckit/evidence/score-release.json</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/CsvStat_speckit/evidence/score-release.json</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/CsvStat_speckit/evidence/score-release.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 5,
+  &quot;recorded_at&quot;: &quot;2026-12-05T03:07:00+00:00&quot;,
+  &quot;target&quot;: &quot;CsvStat_speckit&quot;,
+  &quot;verdict&quot;: &quot;PASSED&quot;,
+  &quot;verdict_line&quot;: &quot;CsvStat_speckit: PASSED \u2014 5 of 5&quot;,
+  &quot;statement&quot;: &quot;CsvStat_speckit: PASSED \u2014 5 of 5\n\n  001-csv-profile/FR-001  MET       csvstat.py: main defines one positional `file` argument; probe: missing and extra arguments both exited 2 with empty stdout\n  001-csv-profile/FR-002  MET       csvstat.py: profile checks header equals `[\&quot;value\&quot;]` and validates each record; probe: bad header, extra fields, `1.5`, `+1`, `--1`, and Unicode digit each exited 3\n  001-csv-profile/FR-003  MET       csvstat.py: profile assembles the required header and statistics row; probe: input `-1, 0` produced rows=2, distinct=2, min=-1, max=0, sum=-1\n  001-csv-profile/FR-004  MET       csvstat.py: _format_ratio rounds ties away from zero and profile appends LF; probe: mean and median were `-0.50`; output ended in LF\n  001-csv-profile/FR-005  MET       csvstat.py: main maps argument errors, OSError, and InvalidCsv to the required exit codes; probe: missing/extra argument exited 2, missing file exited 1, invalid inputs exited 3; all had empty stdout and nonempty stderr&quot;,
+  &quot;complete&quot;: true,
+  &quot;governed_gate&quot;: {
+    &quot;name&quot;: &quot;full&quot;,
+    &quot;outcome&quot;: &quot;PASS&quot;,
+    &quot;argv&quot;: [
+      &quot;python3&quot;,
+      &quot;/home/barlo/projects/drydock/uat/CsvStat_speckit/grader/baseline.py&quot;,
+      &quot;.&quot;
+    ],
+    &quot;return_code&quot;: 0,
+    &quot;duration_ms&quot;: 154,
+    &quot;detail&quot;: &quot;&quot;,
+    &quot;timed_out&quot;: false,
+    &quot;build_identity&quot;: &quot;2c68673965d8cc37&quot;,
+    &quot;stdout&quot;: &quot;PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\n6 passed, 0 failed\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  &quot;criteria&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The CLI accepts one file argument, and missing or extra arguments exit 2 with empty stdout.&quot;,
+      &quot;evidence&quot;: [
+        &quot;csvstat.py: main defines one positional `file` argument&quot;,
+        &quot;probe: missing and extra arguments both exited 2 with empty stdout&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The parser requires the exact `value` header and rejects malformed, non-integer, and Unicode-digit records.&quot;,
+      &quot;evidence&quot;: [
+        &quot;csvstat.py: profile checks header equals `[\&quot;value\&quot;]` and validates each record&quot;,
+        &quot;probe: bad header, extra fields, `1.5`, `+1`, `--1`, and Unicode digit each exited 3&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-003&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Valid input produced the specified header and one row with the expected statistics.&quot;,
+      &quot;evidence&quot;: [
+        &quot;csvstat.py: profile assembles the required header and statistics row&quot;,
+        &quot;probe: input `-1, 0` produced rows=2, distinct=2, min=-1, max=0, sum=-1&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-004&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The output used two decimal places, rounded the negative half case away from zero, and ended with LF.&quot;,
+      &quot;evidence&quot;: [
+        &quot;csvstat.py: _format_ratio rounds ties away from zero and profile appends LF&quot;,
+        &quot;probe: mean and median were `-0.50`; output ended in LF&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-005&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The probed argument, unreadable-file, and invalid-input cases had the required exit codes, empty stdout, and stderr diagnostics.&quot;,
+      &quot;evidence&quot;: [
+        &quot;csvstat.py: main maps argument errors, OSError, and InvalidCsv to the required exit codes&quot;,
+        &quot;probe: missing/extra argument exited 2, missing file exited 1, invalid inputs exited 3; all had empty stdout and nonempty stderr&quot;
+      ]
+    }
+  ],
+  &quot;guardrail_ids&quot;: [],
+  &quot;observations&quot;: [],
+  &quot;blockers&quot;: [],
+  &quot;attestations&quot;: [],
+  &quot;kit_faults&quot;: [],
+  &quot;warnings&quot;: [],
+  &quot;improvements&quot;: [],
+  &quot;identities&quot;: {
+    &quot;code&quot;: &quot;6a464ce15648ec12f4667f22792df311cbca2cc7&quot;,
+    &quot;sea_trials&quot;: &quot;10008c0183f77602c11443b2a2acffc873b95cd95efde157dd8e5491fda0712e&quot;,
+    &quot;blueprint&quot;: {}
+  },
+  &quot;execution_id&quot;: &quot;20261205.030634.022Z-cf75073c&quot;
+}
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/console.log</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/console.log</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../evidence/console.log">Raw file</a></div></header>
+<article class="doc"><pre class="console full">
+<span class="c34">── DRYDOCK INIT CSVSTAT_SPECKIT ──────────────────────────────────────────────────── 22:05:06 ──</span>
+<span class="d">   drydock init CsvStat_speckit
+</span><span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit
+<span class="d"> │ </span>  CREATED  METADATA.md
+<span class="d"> │ </span>  CREATED  QuarterDeck/console.yaml
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/.claude/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/.agents/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="c32">── DRYDOCK INIT CSVSTAT_SPECKIT ─────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SPECKIT CSVSTAT_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/CSVSTAT_SPECKIT/RUNS/20261205.030505/SPECKIT ─ 22:05:06 ──</span>
+<span class="d">   drydock speckit CsvStat_speckit /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/speckit
+</span><span class="d"> │ </span>speckit: authoring acceptance for 001-csv-profile-us1
+<span class="d"> │ </span>2026-12-04 22:05:06 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="d"> │ </span>Spec Kit integrated: 1 node(s), 1 acceptance file(s)
+<span class="d"> │ </span>  manifest:  /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/MANIFEST.md
+<span class="d"> │ </span>  index:     /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/SPECKIT.json
+<span class="d"> │ </span>  coverage:  /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/SPECKIT_COVERAGE.md
+<span class="c32">── DRYDOCK SPECKIT CSVSTAT_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/CSVSTAT_SPECKIT/RUNS/20261205.030505/SPECKIT ─ OK   16.3s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS CSVSTAT_SPECKIT ──────────────────────────────────────────── 22:05:22 ──</span>
+<span class="d">   drydock build status CsvStat_speckit
+</span><span class="d"> │ </span>  <span class="d">· pending</span> story  001-csv-profile US1: Profile an integer column  [001-csv-profile-us1]  &lt;- next
+<span class="d"> │ </span>Steps: 1 total — 0 done, 0 built (await verify), 0 in review, 1 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: block-1
+<span class="c32">── DRYDOCK BUILD STATUS CSVSTAT_SPECKIT ─────────────────────────────────────────── OK   0.2s ──</span>
+
+<span class="c34">── DRYDOCK STATUS CSVSTAT_SPECKIT ────────────────────────────────────────────────── 22:05:22 ──</span>
+<span class="d">   drydock status CsvStat_speckit --ready
+</span><span class="d"> │ </span>READY TO BUILD: CsvStat_speckit  (frontier: block-1)
+<span class="c32">── DRYDOCK STATUS CSVSTAT_SPECKIT ───────────────────────────────────── READY TO BUILD   0.2s ──</span>
+
+<span class="c34">── DRYDOCK BUILD CSVSTAT_SPECKIT ─────────────────────────────────────────────────── 22:05:22 ──</span>
+<span class="d">   drydock build CsvStat_speckit --override --repair-attempts 6
+</span><span class="d"> │ </span>Build: CsvStat_speckit
+<span class="d"> │ </span>scope: entire project
+<span class="d"> │ </span>frontier: 001-csv-profile-us1
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-1  name=&quot;Block 1 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=001-csv-profile-us1  &quot;001-csv-profile US1: Profile an integer column&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261205.030531.322Z-bf279dd3
+<span class="d"> │ </span>    status  4/4 checks passed
+<span class="d"> │ </span>      story=001-csv-profile-us1  4/4 checks passed
+<span class="d"> │ </span>        check=c2507c02-2d23-5ae2-9037-b561728e5e9c  PASS
+<span class="d"> │ </span>        check=c674d411-357b-5f42-beae-a78b890fc060  PASS
+<span class="d"> │ </span>        check=2bb4ac0a-0b85-5af8-a988-97cd6bd14486  PASS
+<span class="d"> │ </span>        check=a786d8ee-65f9-50dd-a7a0-5185a9e68082  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=001-csv-profile-us1  state=closed/implemented  execution=20261205.030531.322Z-bf279dd3  elapsed=1m07s
+<span class="d"> │ </span>cleanup: removed 1 temporary build working copy
+<span class="d"> │ </span>
+<span class="d"> │ </span>result: 1 built, 0 failed, 0 unchanged
+<span class="d"> │ </span>elapsed: 1 minute 8 seconds
+<span class="d"> │ </span>time: agent 58s (1 calls) · checks 10s (4 runs, 16 checks) · other 1s
+<span class="c32">── DRYDOCK BUILD CSVSTAT_SPECKIT ─────────────────────────────────────────────── OK   1m 8.7s ──</span>
+
+<span class="c34">── DRYDOCK STATUS CSVSTAT_SPECKIT [2] ────────────────────────────────────────────── 22:06:31 ──</span>
+<span class="d">   drydock status CsvStat_speckit --ready
+</span><span class="d"> │ </span>NOT READY: CsvStat_speckit  (no buildable frontier)
+<span class="c32">── DRYDOCK STATUS CSVSTAT_SPECKIT [2] ────────────────────────────────────── NOT READY   0.2s ──</span>
+
+<span class="c34">── DRYDOCK STATUS CSVSTAT_SPECKIT [3] ────────────────────────────────────────────── 22:06:31 ──</span>
+<span class="d">   drydock status CsvStat_speckit --check
+</span><span class="d"> │ </span>INCOMPLETE: CsvStat_speckit  (1 closed/implemented)
+<span class="c32">── DRYDOCK STATUS CSVSTAT_SPECKIT [3] ───────────────────────────────────── INCOMPLETE   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS CSVSTAT_SPECKIT [2] ──────────────────────────────────────── 22:06:32 ──</span>
+<span class="d">   drydock build status CsvStat_speckit
+</span><span class="d"> │ </span>Block: Build Block 1 · Service  [block-1]   — <span class="c32">✓ built</span> story 001-csv-profile US1: Profile an integer column  [001-csv-profile-us1] — complete
+<span class="d"> │ </span>Steps: 1 total — 0 done, 1 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: (none)
+<span class="c32">── DRYDOCK BUILD STATUS CSVSTAT_SPECKIT [2] ─────────────────────────────────────── OK   0.2s ──</span>
+
+<span class="c34">── PYTHON3 /HOME/BARLO/PROJECTS/DRYDOCK/UAT/CSVSTAT_SPECKIT/GRADER/BASELINE.PY . ─── 22:06:32 ──</span>
+<span class="d">   python3 /home/barlo/projects/drydock/uat/CsvStat_speckit/grader/baseline.py .
+</span><span class="d"> │ </span>PASS B01
+<span class="d"> │ </span>PASS B02
+<span class="d"> │ </span>PASS B03
+<span class="d"> │ </span>PASS B04
+<span class="d"> │ </span>PASS B05
+<span class="d"> │ </span>PASS B06
+<span class="d"> │ </span>6 passed, 0 failed
+<span class="c32">── PYTHON3 /HOME/BARLO/PROJECTS/DRYDOCK/UAT/CSVSTAT_SPECKIT/GRADER/BASELINE.PY . ── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE AC CSVSTAT_SPECKIT ──────────────────────────────────────────────── 22:06:32 ──</span>
+<span class="d">   drydock score ac CsvStat_speckit
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Acceptance verification: CsvStat_speckit  (2026-12-05T03:06:32+00:00)
+<span class="d"> │ </span>  PASS 4   FAIL 0   UNVERIFIED 0   (4 AC)
+<span class="d"> │ </span>  Recorded passing commit 6a464ce15648 for Refit
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ✓ PASS        c2507c02-2d23-5ae2-9037-b561728e5e9c  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+<span class="d"> │ </span>  ✓ PASS        c674d411-357b-5f42-beae-a78b890fc060  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+<span class="d"> │ </span>  ✓ PASS        2bb4ac0a-0b85-5af8-a988-97cd6bd14486  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+<span class="d"> │ </span>  ✓ PASS        a786d8ee-65f9-50dd-a7a0-5185a9e68082  001-csv-profile-us1  speckit/001-csv-profile-us1.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>Soundings: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/SOUNDINGS.md
+<span class="c32">── DRYDOCK SCORE AC CSVSTAT_SPECKIT ─────────────────────────────────────────────── OK   1.0s ──</span>
+
+<span class="c34">── DRYDOCK SCORE BUILD CSVSTAT_SPECKIT ───────────────────────────────────────────── 22:06:33 ──</span>
+<span class="d">   drydock score build CsvStat_speckit
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Build report: CsvStat_speckit
+<span class="d"> │ </span>  evidence: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/evidence
+<span class="d"> │ </span>  usage:    /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/logs/llm.jsonl
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blueprint acceptance (last `score ac`): PASS 4  FAIL 0  UNVERIFIED 0  PREPASSED 0  (4 AC)
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Block                Build AC  Calls   Cached  Uncached    Hit  Output  Time
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  ✓ Block 1 · Service       4/4      1  152,960    22,973  86.9%   2,539   57s
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  TOTAL                     4/4      1  152,960    22,973  86.9%   2,539   57s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blocks: 1/1 verified · 1 on first call · 0 repaired
+<span class="d"> │ </span>  Model:  gpt-6-luna
+<span class="d"> │ </span>  Tokens: 152,960 cached · 22,973 uncached · 2,539 out
+<span class="d"> │ </span>
+<span class="c32">── DRYDOCK SCORE BUILD CSVSTAT_SPECKIT ──────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE RELEASE CSVSTAT_SPECKIT ─────────────────────────────────────────── 22:06:33 ──</span>
+<span class="d">   drydock score release CsvStat_speckit
+</span><span class="d"> │ </span>2026-12-04 22:06:34 EST  Calling CODEX/gpt-6-luna (score release)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (score release)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>CsvStat_speckit: PASSED — 5 of 5
+<span class="d"> │ </span>
+<span class="d"> │ </span>  001-csv-profile/FR-001  MET       csvstat.py: main defines one positional `file` argument; probe: missing and extra arguments both exited 2 with empty stdout
+<span class="d"> │ </span>  001-csv-profile/FR-002  MET       csvstat.py: profile checks header equals `[&quot;value&quot;]` and validates each record; probe: bad header, extra fields, `1.5`, `+1`, `--1`, and Unicode digit each exited 3
+<span class="d"> │ </span>  001-csv-profile/FR-003  MET       csvstat.py: profile assembles the required header and statistics row; probe: input `-1, 0` produced rows=2, distinct=2, min=-1, max=0, sum=-1
+<span class="d"> │ </span>  001-csv-profile/FR-004  MET       csvstat.py: _format_ratio rounds ties away from zero and profile appends LF; probe: mean and median were `-0.50`; output ended in LF
+<span class="d"> │ </span>  001-csv-profile/FR-005  MET       csvstat.py: main maps argument errors, OSError, and InvalidCsv to the required exit codes; probe: missing/extra argument exited 2, missing file exited 1, invalid inputs exited 3; all had empty stdout and nonempty stderr
+<span class="d"> │ </span>
+<span class="d"> │ </span>Scorecard: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/SCORECARD.md
+<span class="d"> │ </span>Evidence: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.030505/workspace/targets/CsvStat_speckit/evidence/score-release.json
+<span class="c32">── DRYDOCK SCORE RELEASE CSVSTAT_SPECKIT ───────────────────────────────────────── OK   26.6s ──</span>
+
+<span class="c32">╭─ UAT PASSED: CsvStat_speckit ─────────────────────────────╮</span>
+<span class="c32">│ Run: 20261205.030505 | Execution: PASS | Acceptance: PASS │</span>
+<span class="c32">│ Verdict: expected PASSED, observed PASSED                 │</span>
+<span class="c32">╰───────────────────────────────────────────────────────────╯</span>
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261205.030506.188Z_csvstat_speckit_speckit_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261205.030506.188Z_csvstat_speckit_speckit_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261205.030506.188Z_csvstat_speckit_speckit_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>## Programmatic Acceptance
+
+### 001-csv-profile-us1-s1
+&lt;Intent: Measures scenario 1 and FR-003/FR-004: valid integer input produces the specified CSV output with LF endings, a final newline, empty standard error, and exit code 0.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;csvstat.py&quot;)
+assert os.path.isfile(entry)
+with tempfile.TemporaryDirectory() as tmp:
+    path = os.path.join(tmp, &quot;input.csv&quot;)
+    with open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;value\n1\n2\n3\n&quot;)
+    result = subprocess.run([sys.executable, entry, path], capture_output=True)
+    assert result.returncode == 0
+    assert result.stdout == (
+        b&quot;column,type,rows,nulls,distinct,min,max,sum,mean,median\n&quot;
+        b&quot;value,integer,3,0,3,1,3,6,2.00,2.00\n&quot;
+    )
+    assert result.stderr == b&quot;&quot;
+```
+
+### 001-csv-profile-us1-s2
+&lt;Intent: Measures scenario 2 and FR-001/FR-005: omitting the required CSV path exits 2, writes no standard output, and emits a diagnostic to standard error.&gt;
+
+```python
+import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;csvstat.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run([sys.executable, entry], capture_output=True)
+assert result.returncode == 2
+assert result.stdout == b&quot;&quot;
+assert result.stderr != b&quot;&quot;
+```
+
+### 001-csv-profile-us1-s3
+&lt;Intent: Measures scenario 3 and FR-002/FR-005: a non-integer record makes the input invalid, exits 3, writes no standard output, and emits a diagnostic to standard error.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;csvstat.py&quot;)
+assert os.path.isfile(entry)
+with tempfile.TemporaryDirectory() as tmp:
+    path = os.path.join(tmp, &quot;input.csv&quot;)
+    with open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        f.write(&quot;value\n4\n1.5\n&quot;)
+    result = subprocess.run([sys.executable, entry, path], capture_output=True)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+```
+
+### 001-csv-profile-us1-boundary
+&lt;Intent: Measures the FR-001 single-argument boundary by checking that an extra positional argument is rejected with usage exit 2 and empty standard output.&gt;
+
+```python
+import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;csvstat.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run([sys.executable, entry, &quot;first.csv&quot;, &quot;second.csv&quot;], capture_output=True)
+assert result.returncode == 2
+assert result.stdout == b&quot;&quot;
+```</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-12-05T03:07:00+00:00",
+  "target": "CsvStat_speckit",
+  "verdict": "PASSED",
+  "verdict_line": "CsvStat_speckit: PASSED \u2014 5 of 5",
+  "statement": "CsvStat_speckit: PASSED \u2014 5 of 5\n\n  001-csv-profile/FR-001  MET       csvstat.py: main defines one positional `file` argument; probe: missing and extra arguments both exited 2 with empty stdout\n  001-csv-profile/FR-002  MET       csvstat.py: profile checks header equals `[\"value\"]` and validates each record; probe: bad header, extra fields, `1.5`, `+1`, `--1`, and Unicode digit each exited 3\n  001-csv-profile/FR-003  MET       csvstat.py: profile assembles the required header and statistics row; probe: input `-1, 0` produced rows=2, distinct=2, min=-1, max=0, sum=-1\n  001-csv-profile/FR-004  MET       csvstat.py: _format_ratio rounds ties away from zero and profile appends LF; probe: mean and median were `-0.50`; output ended in LF\n  001-csv-profile/FR-005  MET       csvstat.py: main maps argument errors, OSError, and InvalidCsv to the required exit codes; probe: missing/extra argument exited 2, missing file exited 1, invalid inputs exited 3; all had empty stdout and nonempty stderr",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "python3",
+      "/home/barlo/projects/drydock/uat/CsvStat_speckit/grader/baseline.py",
+      "."
+    ],
+    "return_code": 0,
+    "duration_ms": 154,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "2c68673965d8cc37",
+    "stdout": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\n6 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "001-csv-profile/FR-001",
+      "verdict": "MET",
+      "rationale": "The CLI accepts one file argument, and missing or extra arguments exit 2 with empty stdout.",
+      "evidence": [
+        "csvstat.py: main defines one positional `file` argument",
+        "probe: missing and extra arguments both exited 2 with empty stdout"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-002",
+      "verdict": "MET",
+      "rationale": "The parser requires the exact `value` header and rejects malformed, non-integer, and Unicode-digit records.",
+      "evidence": [
+        "csvstat.py: profile checks header equals `[\"value\"]` and validates each record",
+        "probe: bad header, extra fields, `1.5`, `+1`, `--1`, and Unicode digit each exited 3"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-003",
+      "verdict": "MET",
+      "rationale": "Valid input produced the specified header and one row with the expected statistics.",
+      "evidence": [
+        "csvstat.py: profile assembles the required header and statistics row",
+        "probe: input `-1, 0` produced rows=2, distinct=2, min=-1, max=0, sum=-1"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-004",
+      "verdict": "MET",
+      "rationale": "The output used two decimal places, rounded the negative half case away from zero, and ended with LF.",
+      "evidence": [
+        "csvstat.py: _format_ratio rounds ties away from zero and profile appends LF",
+        "probe: mean and median were `-0.50`; output ended in LF"
+      ]
+    },
+    {
+      "criterion_id": "001-csv-profile/FR-005",
+      "verdict": "MET",
+      "rationale": "The probed argument, unreadable-file, and invalid-input cases had the required exit codes, empty stdout, and stderr diagnostics.",
+      "evidence": [
+        "csvstat.py: main maps argument errors, OSError, and InvalidCsv to the required exit codes",
+        "probe: missing/extra argument exited 2, missing file exited 1, invalid inputs exited 3; all had empty stdout and nonempty stderr"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [],
+  "improvements": [],
+  "identities": {
+    "code": "6a464ce15648ec12f4667f22792df311cbca2cc7",
+    "sea_trials": "10008c0183f77602c11443b2a2acffc873b95cd95efde157dd8e5491fda0712e",
+    "blueprint": {}
+  },
+  "execution_id": "20261205.030634.022Z-cf75073c"
+}

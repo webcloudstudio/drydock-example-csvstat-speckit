@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/CsvStat_speckit/SCORECARD.md</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/CsvStat_speckit/SCORECARD.md</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/CsvStat_speckit/SCORECARD.md">Raw file</a></div></header>
+<article class="doc"><h1>Scorecard: CsvStat_speckit</h1>
+<h2>Specification</h2>
+<blockquote><p><strong>NOT YET RUN</strong> drydock score spec CsvStat_speckit</p></blockquote>
+<h2>Acceptance</h2>
+<blockquote><p><strong>PASSED</strong> drydock score ac CsvStat_speckit · 2026-12-05T03:06:33.613+00:00</p></blockquote>
+<p>PASS 4   FAIL 0   UNVERIFIED 0   PREPASSED 0   (4 AC total)</p>
+<h2>Build</h2>
+<blockquote><p><strong>RECORDED</strong> drydock score build CsvStat_speckit</p></blockquote>
+<p>Blocks: 1   Repaired: 0   Failed: 0<br>Tokens: 178,472 (cached 152,960, output 2,539)   Cache hit rate: 86.9%</p>
+<h2>Release</h2>
+<blockquote><p><strong>RELEASED</strong> drydock score release CsvStat_speckit · 2026-12-05T03:07:00.275+00:00</p></blockquote>
+<ul><li>Verdict: PASSED</li></ul>
+<p>CsvStat_speckit: PASSED — 5 of 5</p>
+<p>001-csv-profile/FR-001  MET       csvstat.py: main defines one positional <code>file</code> argument; probe: missing and extra arguments both exited 2 with empty stdout 001-csv-profile/FR-002  MET       csvstat.py: profile checks header equals <code>[&quot;value&quot;]</code> and validates each record; probe: bad header, extra fields, <code>1.5</code>, <code>+1</code>, <code>--1</code>, and Unicode digit each exited 3 001-csv-profile/FR-003  MET       csvstat.py: profile assembles the required header and statistics row; probe: input <code>-1, 0</code> produced rows=2, distinct=2, min=-1, max=0, sum=-1 001-csv-profile/FR-004  MET       csvstat.py: _format_ratio rounds ties away from zero and profile appends LF; probe: mean and median were <code>-0.50</code>; output ended in LF 001-csv-profile/FR-005  MET       csvstat.py: main maps argument errors, OSError, and InvalidCsv to the required exit codes; probe: missing/extra argument exited 2, missing file exited 1, invalid inputs exited 3; all had empty stdout and nonempty stderr</p>
+<h2>Project acceptance</h2>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Type</th><th>Criterion</th><th>Verdict</th><th>Observed</th></tr></thead><tbody><tr><td>001-csv-profile/FR-001</td><td>behavioral</td><td>The CLI accepts exactly one positional argument, the path of a UTF-8 CSV file.</td><td>MET</td><td>csvstat.py: main defines one positional <code>file</code> argument; probe: missing and extra arguments both exited 2 with empty stdout</td></tr><tr><td>001-csv-profile/FR-002</td><td>behavioral</td><td>The file has exactly one column named <code>value</code>, followed by one or more integer records. Integers match <code>-?[0-9]+</code>.</td><td>MET</td><td>csvstat.py: profile checks header equals <code>[&quot;value&quot;]</code> and validates each record; probe: bad header, extra fields, <code>1.5</code>, <code>+1</code>, <code>--1</code>, and Unicode digit each exited 3</td></tr><tr><td>001-csv-profile/FR-003</td><td>behavioral</td><td>On valid input the CLI writes the header <code>column,type,rows,nulls,distinct,min,max,sum,mean,median</code> followed by one CSV row. Fields are <code>value</code>, <code>integer</code>, row count, <code>0</code>, count of distinct integer values, minimum, maximum, sum, mean, and median.</td><td>MET</td><td>csvstat.py: profile assembles the required header and statistics row; probe: input <code>-1, 0</code> produced rows=2, distinct=2, min=-1, max=0, sum=-1</td></tr><tr><td>001-csv-profile/FR-004</td><td>behavioral</td><td>Mean and median use exactly two decimal places, rounded half away from zero. The other numerical fields are base-10 integers. Output uses LF line endings and ends in LF.</td><td>MET</td><td>csvstat.py: _format_ratio rounds ties away from zero and profile appends LF; probe: mean and median were <code>-0.50</code>; output ended in LF</td></tr><tr><td>001-csv-profile/FR-005</td><td>behavioral</td><td>A missing or extra argument exits 2 with empty standard output. An unreadable file exits 1 with empty standard output. Invalid CSV, an incorrect header, no data records, extra fields, or a non-integer value exits 3 with empty standard output. Diagnostics go to standard error.</td><td>MET</td><td>csvstat.py: main maps argument errors, OSError, and InvalidCsv to the required exit codes; probe: missing/extra argument exited 2, missing file exited 1, invalid inputs exited 3; all had empty stdout and nonempty stderr</td></tr></tbody></table></div></article>
+</main>
+</body>
+</html>
