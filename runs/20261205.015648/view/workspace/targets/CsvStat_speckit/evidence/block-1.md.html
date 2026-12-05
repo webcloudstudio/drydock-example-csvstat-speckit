@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/CsvStat_speckit/evidence/block-1.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/CsvStat_speckit/evidence/block-1.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/CsvStat_speckit/evidence/block-1.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 1 · Service (block-1)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-04</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 6290</li><li>execution id: 20261205.015747.139Z-cd94a35d</li></ul>
+<h2>Stories built</h2>
+<ul><li>001-csv-profile US1: Profile an integer column (001-csv-profile-us1) [story]</li></ul>
+<h2>Missing context</h2>
+<ul><li>compass: COMPASS.md</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 1490)</li><li>implements: speckit/001-csv-profile-us1.md (SP 3745)</li><li>context: specs/001-csv-profile/spec.md (SP 773)</li><li>context: specs/001-csv-profile/plan.md (SP 115)</li><li>context: .specify/memory/constitution.md (SP 65)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>csvstat.py</li><li>tests/conftest.py</li><li>tests/test_csvstat.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: 81609102-7597-5841-9a15-6bb1fc6627c1 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures Acceptance Scenario 1 (FR-003, FR-004): a valid three-row integer file yields the exact two-line profile with exit 0 and empty standard error. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;81609102-7597-5841-9a15-6bb1fc6627c1.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<ul><li>RED: 78d19a11-884c-5abb-bf74-68674cd63f53 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures Acceptance Scenario 2 (FR-001, FR-005): running with no argument exits 2 with empty standard output and non-empty standard error. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;78d19a11-884c-5abb-bf74-68674cd63f53.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<ul><li>RED: 3260c6c7-edf6-511b-aa41-0c08f58a143d (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures Acceptance Scenario 3 (FR-002, FR-005): a non-integer value exits 3 with empty standard output and non-empty standard error. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;3260c6c7-edf6-511b-aa41-0c08f58a143d.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<ul><li>RED: f4c14098-fad2-555f-9737-75eea002b2aa (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-002&#x27;s closed integer pattern <code>-?[0-9]+</code> by checking that listed members (a negative value, zero, and a positive value) are accepted and profiled correctly. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;f4c14098-fad2-555f-9737-75eea002b2aa.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<ul><li>RED: 1df3b585-24c3-576c-b728-dd30ee925ce5 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-002&#x27;s closed pattern <code>-?[0-9]+</code> by checking that plausible values outside the pattern (explicit plus sign, surrounding spaces, decimal, exponent, non-breaking-space prefix) are rejected with exit 3 and empty standard output. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;1df3b585-24c3-576c-b728-dd30ee925ce5.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<ul><li>RED: 5bde3ea8-a324-504c-9b7c-b5d6b31541cd (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-004&#x27;s rounding rule (half away from zero, two decimals) on exact half cases, a positive mean of 0.125 and a negative mean of -0.125, which banker&#x27;s rounding would render differently. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;5bde3ea8-a324-504c-9b7c-b5d6b31541cd.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<ul><li>RED: 5680a23b-ba02-54d5-a66d-18d0be21a349 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-001 and FR-005 by checking that two positional arguments, both valid files, exit 2 with empty standard output. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;5680a23b-ba02-54d5-a66d-18d0be21a349.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<ul><li>RED: b29fad63-1fa6-5a12-90ce-20fffa0da195 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-005&#x27;s unreadable-file outcome by passing a path that cannot be opened (no file exists there), which must exit 1 with empty standard output. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;b29fad63-1fa6-5a12-90ce-20fffa0da195.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<ul><li>RED: 3a44dd6f-d514-5fb4-83ee-ddbb70214b8d (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-005&#x27;s guarantee that invalid CSV exits 3 with empty standard output, using a second data row with an extra field after otherwise valid rows. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;3a44dd6f-d514-5fb4-83ee-ddbb70214b8d.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<ul><li>RED: 76896434-69a9-5f57-80d4-572f8468a690 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-002 and FR-005 by checking that an incorrect header (<code>Value</code>) and a file with no data records each exit 3 with empty standard output. return code: 1 stderr: --- drydock: values at failure --- entry = &#x27;/home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/build/.drydock-candidates/606724d6-3a5f-47f1-99f8-d20520da299f/c06e3aa9-00bf-456a-90b4-2a19d0ae149c/application/csvstat.py&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;76896434-69a9-5f57-80d4-572f8468a690.py&quot;, line 3, in &lt;module&gt; assert os.path.isfile(entry), &quot;csvstat.py is missing&quot; ^^^^^^^^^^^^^^^^^^^^^<br>AssertionError: csvstat.py is missing</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 81609102-7597-5841-9a15-6bb1fc6627c1 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures Acceptance Scenario 1 (FR-003, FR-004): a valid three-row integer file yields the exact two-line profile with exit 0 and empty standard error. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 78d19a11-884c-5abb-bf74-68674cd63f53 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures Acceptance Scenario 2 (FR-001, FR-005): running with no argument exits 2 with empty standard output and non-empty standard error. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 3260c6c7-edf6-511b-aa41-0c08f58a143d (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures Acceptance Scenario 3 (FR-002, FR-005): a non-integer value exits 3 with empty standard output and non-empty standard error. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: f4c14098-fad2-555f-9737-75eea002b2aa (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-002&#x27;s closed integer pattern <code>-?[0-9]+</code> by checking that listed members (a negative value, zero, and a positive value) are accepted and profiled correctly. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 1df3b585-24c3-576c-b728-dd30ee925ce5 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-002&#x27;s closed pattern <code>-?[0-9]+</code> by checking that plausible values outside the pattern (explicit plus sign, surrounding spaces, decimal, exponent, non-breaking-space prefix) are rejected with exit 3 and empty standard output. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 5bde3ea8-a324-504c-9b7c-b5d6b31541cd (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-004&#x27;s rounding rule (half away from zero, two decimals) on exact half cases, a positive mean of 0.125 and a negative mean of -0.125, which banker&#x27;s rounding would render differently. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 5680a23b-ba02-54d5-a66d-18d0be21a349 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-001 and FR-005 by checking that two positional arguments, both valid files, exit 2 with empty standard output. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: b29fad63-1fa6-5a12-90ce-20fffa0da195 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-005&#x27;s unreadable-file outcome by passing a path that cannot be opened (no file exists there), which must exit 1 with empty standard output. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 3a44dd6f-d514-5fb4-83ee-ddbb70214b8d (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-005&#x27;s guarantee that invalid CSV exits 3 with empty standard output, using a second data row with an extra field after otherwise valid rows. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 76896434-69a9-5f57-80d4-572f8468a690 (speckit/001-csv-profile-us1.md)</li></ul>
+<p>intent: Measures FR-002 and FR-005 by checking that an incorrect header (<code>Value</code>) and a file with no data records each exit 3 with empty standard output. target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>The application directory has only <code>pyproject.toml</code> and no <code>csvstat.py</code>, and COMPASS.md is missing, so I&#x27;ll follow the spec&#x27;s file location and keep to stdlib-only code. Writing the CLI now.Now the test suite. It drives the CLI via subprocess and reads back exit status, parsed stdout, and stderr, plus unit tests for the rounding and parsing helpers.Running the test suite with the declared command, plus the four spec acceptance scripts&#x27; exact checks via the CLI.pytest isn&#x27;t installed for this interpreter. I&#x27;ll try running it in an ephemeral uv environment, which leaves <code>pyproject.toml</code> untouched. In parallel I&#x27;ll run the spec&#x27;s acceptance checks directly, since they need only the stdlib.One failure, and it&#x27;s in my test, not the program: the test&#x27;s f-string formatting hits the same int-to-str digit cap. I&#x27;ll build the big literal as a string instead.Implemented US1 (<code>csvstat.py</code> plus tests), and the full suite passes: 54 tests under pytest 9 run via <code>uv run --no-project --with pytest</code>.</p>
+<p>Things you should know:</p>
+<ul><li><strong>Missing COMPASS.md:</strong> the build context flagged it as missing, so I had no write-authorization guardrail. I wrote only the files this story needs: <code>csvstat.py</code> at the application root and <code>tests/</code> (<code>conftest.py</code> and <code>test_csvstat.py</code>). I did not touch <code>pyproject.toml</code>.</li><li><strong>pytest is not declared:</strong> <code>pyproject.toml</code> has no dependencies, so bare <code>pytest -q</code> fails in this environment because pytest isn&#x27;t installed. The fix is <code>uv add --dev pytest</code> with a committed <code>uv.lock</code>, which I didn&#x27;t run since it changes the Foundation&#x27;s manifest. Also, the stack expects a <code>uv.lock</code> that doesn&#x27;t exist yet.</li><li><strong>Choices I made where the spec was silent:</strong><ul><li>Invalid UTF-8 exits 3 (invalid CSV), not 1 (unreadable). Only OS-level read failures exit 1.</li><li>A blank line inside the data exits 3.</li><li>Integers of any length are profiled exactly; the script lifts Python&#x27;s 4300-digit str/int cap.</li></ul></li></ul>
+<p>I did not commit anything.</p>
+<pre><code>RESULT: SUCCESS
+
+FILES CHANGED:
+- csvstat.py
+- tests/conftest.py
+- tests/test_csvstat.py
+
+SUMMARY:
+Implemented 001-csv-profile US1 as a stdlib-only CLI. `csvstat.py FILE` validates the single `value` column, accepts integers matching `-?[0-9]+`, and writes the two-line profile (header plus data row, LF endings) with exit 0. Missing or extra arguments exit 2, unreadable files exit 1, and invalid input exits 3. All errors go to stderr. Mean and median round half away from zero to two decimals, using integer arithmetic. Tests drive the CLI via subprocess and read back exit status, parsed stdout, and stderr, plus unit tests for rounding, median, distinct counts, and parsing.
+
+Checks run:
+- `uv run --no-project --with pytest python -m pytest -q -p no:cacheprovider` → 54 passed.
+- Direct spot-check of the scenario 1, 2, and 3 outputs with the stdlib interpreter → matched the spec.
+- The six declared closed-pattern nonmembers, the half-away rounding cases, and the extra-argument, unreadable-file, extra-field, and header/no-record criteria are covered by the suite and pass.
+
+Not run: the Drydock-executed acceptance harness itself (`acceptance/runner.py`), and `pytest -q` directly, because pytest is not installed in the default interpreter.
+
+BLOCKERS:
+- pytest is not a declared dependency; `pytest -q` alone will not run until it is added via `uv add --dev pytest` with a generated `uv.lock`.
+- COMPASS.md is missing, so the write-authorization scope was inferred from the spec.
+
+&lt;blueprint-decisions&gt;
+[{&quot;spec&quot;:&quot;001-csv-profile-us1.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Invalid UTF-8 input exit code&quot;,&quot;decision&quot;:&quot;FR-005 lists exit 1 for unreadable files and exit 3 for invalid CSV. A file that is not valid UTF-8 is treated as invalid CSV and exits 3 with a diagnostic. Exit 1 is reserved for OS-level read failures. Is that acceptable, or should undecodable bytes exit 1?&quot;}]
+&lt;/blueprint-decisions&gt;</code></pre></article>
+</main>
+</body>
+</html>

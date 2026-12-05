@@ -1,0 +1,71 @@
+I'll start by reading the spec and the tree, then probe the CLI directly.The spec file is not in the tree, so the criteria come from the facts. The source is small, so I'll exercise the real CLI through subprocess against a set of inputs covering each criterion.Most cases look right. One gap: the rounding tie cases at the third decimal (the only place half-away-from-zero is observable) aren't covered yet, so I'll probe those.```json
+{
+  "criteria": [
+    {
+      "id": "001-csv-profile/FR-001",
+      "verdict": "MET",
+      "rationale": "The CLI runs with exactly one path argument and rejects zero or two arguments with exit 2.",
+      "evidence": [
+        "csvstat.py main(): `if len(args) != 1` fails with EXIT_USAGE",
+        "probe: single valid path ok.csv returned rc 0 with a profile",
+        "probe: missing_arg (no args) returned rc 2, empty stdout",
+        "probe: extra_arg (two files) returned rc 2, empty stdout"
+      ]
+    },
+    {
+      "id": "001-csv-profile/FR-002",
+      "verdict": "MET",
+      "rationale": "Header must be exactly `value`, at least one data record is required, and integers are accepted only when they fullmatch -?[0-9]+.",
+      "evidence": [
+        "csvstat.py read_values(): `rows[0] != EXPECTED_HEADER` rejects other headers",
+        "csvstat.py read_values(): `if not values` rejects header-only input",
+        "csvstat.py read_values(): `INTEGER_PATTERN.fullmatch(field)` with pattern -?[0-9]+",
+        "probe: bad_header ('val' and 'value,other') rc 3; no_records rc 3",
+        "probe: '1.5', '+1', ' 1' rc 3 with 'not an integer' on stderr",
+        "probe: '-0', '007', and 60-digit integers accepted and profiled correctly"
+      ]
+    },
+    {
+      "id": "001-csv-profile/FR-003",
+      "verdict": "MET",
+      "rationale": "Valid input emits the exact 10-column header followed by one data row with the specified field order and values.",
+      "evidence": [
+        "csvstat.py OUTPUT_HEADER and profile_values() emit value,integer,count,0,distinct,min,max,sum,mean,median",
+        "probe: [1,2,3,4] -> value,integer,4,0,4,1,4,10,2.50,2.50",
+        "probe: [1,2,2] -> value,integer,3,0,2,1,2,5,1.67,2.00 (distinct=2, median=2.00)",
+        "probe: [-1,-2] -> value,integer,2,0,2,-2,-1,-3,-1.50,-1.50",
+        "probe: 60-digit value plus 1 -> sum and mean computed exactly with no overflow"
+      ]
+    },
+    {
+      "id": "001-csv-profile/FR-004",
+      "verdict": "MET",
+      "rationale": "Mean and median are always two-decimal, ties round away from zero in both signs, other fields are plain integers, and output uses LF only.",
+      "evidence": [
+        "csvstat.py _round_div_half_away() rounds magnitude up when 2*remainder >= denominator, then reapplies sign",
+        "probe: eight values with one -1 and seven 0s -> mean -0.13 (tie rounded away from zero)",
+        "probe: eight values with one 1 and seven 0s -> mean 0.13",
+        "probe: [0,1] -> mean 0.50, median 0.50; all-same -5 -> -5.00",
+        "probe: stdout contained no CR and always ended with LF across all valid cases"
+      ]
+    },
+    {
+      "id": "001-csv-profile/FR-005",
+      "verdict": "MET",
+      "rationale": "Each listed failure class returns its specified exit code with empty stdout, and diagnostics go to stderr.",
+      "evidence": [
+        "probe: missing and extra argument -> rc 2, stdout empty, message on stderr",
+        "probe: nonexistent path and directory path -> rc 1 (OSError mapped to UnreadableInputError), stdout empty",
+        "probe: bad header, no records, extra field, non-integer, blank line, unterminated quote -> rc 3, stdout empty",
+        "csvstat.py _fail() writes to sys.stderr; render_profile is only reached on success"
+      ]
+    }
+  ],
+  "improvements": [
+    "Put the spec at specs/001-csv-profile/spec.md in the tree. It is absent here, so these criteria can be checked only against the facts, not against the source spec.",
+    "Decide whether a UTF-8 BOM before `value` should be accepted. It is currently rejected as an incorrect header (exit 3). Add a stated rule and a test either way.",
+    "State the exit code for invalid UTF-8 content. It currently exits 3 as invalid CSV, while an unreadable file exits 1. The spec does not settle which applies.",
+    "Add a command-level test covering each exit code and the empty-stdout rule. The existing pytest suite was not inspected for this, and a single runnable check would let these trials be graded by a command instead of a probe."
+  ]
+}
+```

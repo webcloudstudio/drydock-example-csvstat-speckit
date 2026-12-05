@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/CsvStat_speckit/tests/test_csvstat.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/CsvStat_speckit/tests/test_csvstat.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/CsvStat_speckit/tests/test_csvstat.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Tests for csvstat (User Story 1: profile an integer column).
+
+CLI tests act on the program through a subprocess, then read back the exit
+status, the parsed standard output, and the empty/non-empty standard error.
+Unit tests call the public helpers directly and compare returned values.
+&quot;&quot;&quot;
+
+import csv
+import io
+import os
+import subprocess
+import sys
+
+import pytest
+
+import csvstat
+
+ENTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), &quot;csvstat.py&quot;)
+HEADER_ROW = [&quot;column&quot;, &quot;type&quot;, &quot;rows&quot;, &quot;nulls&quot;, &quot;distinct&quot;, &quot;min&quot;, &quot;max&quot;, &quot;sum&quot;, &quot;mean&quot;, &quot;median&quot;]
+
+
+def run_cli(*args, cwd):
+    return subprocess.run(
+        [sys.executable, ENTRY, *args],
+        capture_output=True,
+        cwd=str(cwd),
+    )
+
+
+def write_csv(directory, name, text):
+    path = directory / name
+    path.write_bytes(text.encode(&quot;utf-8&quot;))
+    return str(path)
+
+
+def parse_rows(stdout_bytes):
+    return list(csv.reader(io.StringIO(stdout_bytes.decode(&quot;utf-8&quot;), newline=&quot;&quot;)))
+
+
+# --- Acceptance scenarios (CLI end-to-end) ---------------------------------
+
+def test_valid_three_integers_produce_profile_with_exit_zero(tmp_path):
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &quot;value\n1\n2\n3\n&quot;)
+    result = run_cli(path, cwd=tmp_path)
+    assert result.returncode == 0
+    assert parse_rows(result.stdout) == [HEADER_ROW, [&quot;value&quot;, &quot;integer&quot;, &quot;3&quot;, &quot;0&quot;, &quot;3&quot;, &quot;1&quot;, &quot;3&quot;, &quot;6&quot;, &quot;2.00&quot;, &quot;2.00&quot;]]
+    assert result.stdout.endswith(b&quot;\n&quot;)
+    assert b&quot;\r&quot; not in result.stdout
+    assert result.stderr == b&quot;&quot;
+
+
+def test_no_argument_exits_two_with_empty_stdout_and_diagnostic(tmp_path):
+    result = run_cli(cwd=tmp_path)
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+
+
+def test_non_integer_value_exits_three_with_empty_stdout_and_diagnostic(tmp_path):
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &quot;value\n4\n1.5\n&quot;)
+    result = run_cli(path, cwd=tmp_path)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+
+
+# --- Argument and file handling --------------------------------------------
+
+def test_two_arguments_exit_two(tmp_path):
+    a = write_csv(tmp_path, &quot;a.csv&quot;, &quot;value\n1\n&quot;)
+    b = write_csv(tmp_path, &quot;b.csv&quot;, &quot;value\n1\n&quot;)
+    result = run_cli(a, b, cwd=tmp_path)
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+
+
+def test_missing_file_exits_one_with_empty_stdout(tmp_path):
+    result = run_cli(str(tmp_path / &quot;missing.csv&quot;), cwd=tmp_path)
+    assert result.returncode == 1
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+
+
+def test_directory_path_exits_one(tmp_path):
+    result = run_cli(str(tmp_path), cwd=tmp_path)
+    assert result.returncode == 1
+    assert result.stdout == b&quot;&quot;
+
+
+# --- Integer membership (FR-002) -------------------------------------------
+
+def test_negative_zero_and_positive_members_are_profiled(tmp_path):
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &quot;value\n-5\n0\n42\n&quot;)
+    result = run_cli(path, cwd=tmp_path)
+    assert result.returncode == 0
+    assert parse_rows(result.stdout)[1] == [&quot;value&quot;, &quot;integer&quot;, &quot;3&quot;, &quot;0&quot;, &quot;3&quot;, &quot;-5&quot;, &quot;42&quot;, &quot;37&quot;, &quot;12.33&quot;, &quot;0.00&quot;]
+
+
+@pytest.mark.parametrize(
+    &quot;name, body&quot;,
+    [
+        (&quot;plus&quot;, &quot;value\n+3\n&quot;),
+        (&quot;leading_space&quot;, &quot;value\n 3\n&quot;),
+        (&quot;trailing_space&quot;, &quot;value\n3 \n&quot;),
+        (&quot;decimal&quot;, &quot;value\n1.0\n&quot;),
+        (&quot;exponent&quot;, &quot;value\n1e3\n&quot;),
+        (&quot;nbsp&quot;, &quot;value\n 3\n&quot;),
+    ],
+)
+def test_non_members_of_integer_pattern_are_rejected(tmp_path, name, body):
+    path = write_csv(tmp_path, name + &quot;.csv&quot;, body)
+    result = run_cli(path, cwd=tmp_path)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+
+
+def test_leading_zeros_are_integers_in_the_pattern(tmp_path):
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &quot;value\n007\n&quot;)
+    result = run_cli(path, cwd=tmp_path)
+    assert result.returncode == 0
+    assert parse_rows(result.stdout)[1][:8] == [&quot;value&quot;, &quot;integer&quot;, &quot;1&quot;, &quot;0&quot;, &quot;1&quot;, &quot;7&quot;, &quot;7&quot;, &quot;7&quot;]
+
+
+# --- Structure and error paths ---------------------------------------------
+
+@pytest.mark.parametrize(
+    &quot;name, body&quot;,
+    [
+        (&quot;extra_field&quot;, &quot;value\n1\n2,3\n&quot;),
+        (&quot;wrong_header&quot;, &quot;Value\n1\n&quot;),
+        (&quot;no_data_records&quot;, &quot;value\n&quot;),
+        (&quot;empty_file&quot;, &quot;&quot;),
+        (&quot;blank_record&quot;, &quot;value\n1\n\n2\n&quot;),
+        (&quot;unterminated_quote&quot;, &#x27;value\n&quot;1\n&#x27;),
+        (&quot;invalid_utf8&quot;, None),
+    ],
+)
+def test_invalid_input_exits_three_with_empty_stdout(tmp_path, name, body):
+    path = tmp_path / (name + &quot;.csv&quot;)
+    if body is None:
+        path.write_bytes(b&quot;value\n\xff\xfe1\n&quot;)
+    else:
+        path.write_bytes(body.encode(&quot;utf-8&quot;))
+    result = run_cli(str(path), cwd=tmp_path)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+
+
+def test_quoted_header_is_accepted(tmp_path):
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &#x27;&quot;value&quot;\n5\n&#x27;)
+    result = run_cli(path, cwd=tmp_path)
+    assert result.returncode == 0
+    assert parse_rows(result.stdout)[1][:8] == [&quot;value&quot;, &quot;integer&quot;, &quot;1&quot;, &quot;0&quot;, &quot;1&quot;, &quot;5&quot;, &quot;5&quot;, &quot;5&quot;]
+
+
+def test_very_large_integers_are_profiled_exactly(tmp_path):
+    digits = &quot;1&quot; + &quot;0&quot; * 5000  # 10**5000, written as text to avoid int-&gt;str digit limits
+    path = write_csv(tmp_path, &quot;data.csv&quot;, f&quot;value\n{digits}\n&quot;)
+    result = run_cli(path, cwd=tmp_path)
+    assert result.returncode == 0
+    row = parse_rows(result.stdout)[1]
+    assert row[5] == digits and row[6] == digits and row[7] == digits
+
+
+# --- Unit tests: rounding (FR-004) -----------------------------------------
+
+def test_positive_half_mean_rounds_away_from_zero(tmp_path):
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &quot;value\n&quot; + &quot;0\n&quot; * 7 + &quot;1\n&quot;)
+    result = run_cli(path, cwd=tmp_path)
+    assert parse_rows(result.stdout)[1] == [&quot;value&quot;, &quot;integer&quot;, &quot;8&quot;, &quot;0&quot;, &quot;2&quot;, &quot;0&quot;, &quot;1&quot;, &quot;1&quot;, &quot;0.13&quot;, &quot;0.00&quot;]
+
+
+def test_negative_half_mean_rounds_away_from_zero(tmp_path):
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &quot;value\n-1\n&quot; + &quot;0\n&quot; * 7)
+    result = run_cli(path, cwd=tmp_path)
+    assert parse_rows(result.stdout)[1] == [&quot;value&quot;, &quot;integer&quot;, &quot;8&quot;, &quot;0&quot;, &quot;2&quot;, &quot;-1&quot;, &quot;0&quot;, &quot;-1&quot;, &quot;-0.13&quot;, &quot;0.00&quot;]
+
+
+@pytest.mark.parametrize(
+    &quot;numerator, denominator, expected&quot;,
+    [
+        (5, 2, 3),
+        (-5, 2, -3),
+        (4, 2, 2),
+        (1, 3, 0),
+        (2, 3, 1),
+        (-1, 3, 0),
+        (0, 7, 0),
+    ],
+)
+def test_round_div_half_away_from_zero(numerator, denominator, expected):
+    assert csvstat._round_div_half_away(numerator, denominator) == expected
+
+
+@pytest.mark.parametrize(
+    &quot;hundredths, expected&quot;,
+    [(0, &quot;0.00&quot;), (5, &quot;0.05&quot;), (-5, &quot;-0.05&quot;), (200, &quot;2.00&quot;), (-1233, &quot;-12.33&quot;), (1234, &quot;12.34&quot;)],
+)
+def test_format_hundredths(hundredths, expected):
+    assert csvstat._format_hundredths(hundredths) == expected
+
+
+def test_negative_mean_that_rounds_to_zero_has_no_sign(tmp_path):
+    # Mean of -1 over 1000 rows is -0.001, which rounds to 0.00 (never &quot;-0.00&quot;).
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &quot;value\n-1\n&quot; + &quot;0\n&quot; * 999)
+    result = run_cli(path, cwd=tmp_path)
+    assert parse_rows(result.stdout)[1][8] == &quot;0.00&quot;
+
+
+# --- Unit tests: median ----------------------------------------------------
+
+@pytest.mark.parametrize(
+    &quot;values, expected_median&quot;,
+    [
+        ([1], &quot;1.00&quot;),
+        ([3, 1, 2], &quot;2.00&quot;),
+        ([1, 2], &quot;1.50&quot;),
+        ([1, 2, 3, 4], &quot;2.50&quot;),
+        ([-5, 0, 42], &quot;0.00&quot;),
+        ([0, 0, 0, 0, 0, 0, 0, 1], &quot;0.00&quot;),
+        ([-3, -2], &quot;-2.50&quot;),
+    ],
+)
+def test_median(values, expected_median):
+    assert csvstat.profile_values(values)[9] == expected_median
+
+
+# --- Unit tests: other profile fields --------------------------------------
+
+def test_distinct_counts_unique_integers_not_rows():
+    fields = csvstat.profile_values([7, 7, 7, 8])
+    assert fields[2] == &quot;4&quot;
+    assert fields[4] == &quot;2&quot;
+
+
+def test_nulls_is_always_zero():
+    assert csvstat.profile_values([1, 2])[3] == &quot;0&quot;
+
+
+def test_single_value_profile():
+    assert csvstat.profile_values([9]) == [&quot;value&quot;, &quot;integer&quot;, &quot;1&quot;, &quot;0&quot;, &quot;1&quot;, &quot;9&quot;, &quot;9&quot;, &quot;9&quot;, &quot;9.00&quot;, &quot;9.00&quot;]
+
+
+def test_profile_of_empty_list_is_rejected():
+    with pytest.raises(ValueError):
+        csvstat.profile_values([])
+
+
+# --- Unit tests: reading input ---------------------------------------------
+
+def test_read_values_returns_integers_in_file_order(tmp_path):
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &quot;value\n3\n-1\n2\n&quot;)
+    assert csvstat.read_values(path) == [3, -1, 2]
+
+
+def test_read_values_missing_file_raises_unreadable(tmp_path):
+    with pytest.raises(csvstat.UnreadableInputError):
+        csvstat.read_values(str(tmp_path / &quot;nope.csv&quot;))
+
+
+def test_read_values_bad_record_raises_invalid(tmp_path):
+    path = write_csv(tmp_path, &quot;data.csv&quot;, &quot;value\n1.5\n&quot;)
+    with pytest.raises(csvstat.InvalidInputError):
+        csvstat.read_values(path)
+
+
+def test_main_with_wrong_argument_count_returns_usage_code(tmp_path, capsys):
+    assert csvstat.main([]) == csvstat.EXIT_USAGE
+    assert csvstat.main([&quot;a&quot;, &quot;b&quot;]) == csvstat.EXIT_USAGE
+    assert capsys.readouterr().out == &quot;&quot;
+</pre></article>
+</main>
+</body>
+</html>

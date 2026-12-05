@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261205.015747.139Z_csvstat_speckit_build_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261205.015747.139Z_csvstat_speckit_build_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261205.015747.139Z_csvstat_speckit_build_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>The application directory has only `pyproject.toml` and no `csvstat.py`, and COMPASS.md is missing, so I&#x27;ll follow the spec&#x27;s file location and keep to stdlib-only code. Writing the CLI now.Now the test suite. It drives the CLI via subprocess and reads back exit status, parsed stdout, and stderr, plus unit tests for the rounding and parsing helpers.Running the test suite with the declared command, plus the four spec acceptance scripts&#x27; exact checks via the CLI.pytest isn&#x27;t installed for this interpreter. I&#x27;ll try running it in an ephemeral uv environment, which leaves `pyproject.toml` untouched. In parallel I&#x27;ll run the spec&#x27;s acceptance checks directly, since they need only the stdlib.One failure, and it&#x27;s in my test, not the program: the test&#x27;s f-string formatting hits the same int-to-str digit cap. I&#x27;ll build the big literal as a string instead.Implemented US1 (`csvstat.py` plus tests), and the full suite passes: 54 tests under pytest 9 run via `uv run --no-project --with pytest`.
+
+Things you should know:
+
+- **Missing COMPASS.md:** the build context flagged it as missing, so I had no write-authorization guardrail. I wrote only the files this story needs: `csvstat.py` at the application root and `tests/` (`conftest.py` and `test_csvstat.py`). I did not touch `pyproject.toml`.
+- **pytest is not declared:** `pyproject.toml` has no dependencies, so bare `pytest -q` fails in this environment because pytest isn&#x27;t installed. The fix is `uv add --dev pytest` with a committed `uv.lock`, which I didn&#x27;t run since it changes the Foundation&#x27;s manifest. Also, the stack expects a `uv.lock` that doesn&#x27;t exist yet.
+- **Choices I made where the spec was silent:**
+  - Invalid UTF-8 exits 3 (invalid CSV), not 1 (unreadable). Only OS-level read failures exit 1.
+  - A blank line inside the data exits 3.
+  - Integers of any length are profiled exactly; the script lifts Python&#x27;s 4300-digit str/int cap.
+
+I did not commit anything.
+
+```text
+RESULT: SUCCESS
+
+FILES CHANGED:
+- csvstat.py
+- tests/conftest.py
+- tests/test_csvstat.py
+
+SUMMARY:
+Implemented 001-csv-profile US1 as a stdlib-only CLI. `csvstat.py FILE` validates the single `value` column, accepts integers matching `-?[0-9]+`, and writes the two-line profile (header plus data row, LF endings) with exit 0. Missing or extra arguments exit 2, unreadable files exit 1, and invalid input exits 3. All errors go to stderr. Mean and median round half away from zero to two decimals, using integer arithmetic. Tests drive the CLI via subprocess and read back exit status, parsed stdout, and stderr, plus unit tests for rounding, median, distinct counts, and parsing.
+
+Checks run:
+- `uv run --no-project --with pytest python -m pytest -q -p no:cacheprovider` → 54 passed.
+- Direct spot-check of the scenario 1, 2, and 3 outputs with the stdlib interpreter → matched the spec.
+- The six declared closed-pattern nonmembers, the half-away rounding cases, and the extra-argument, unreadable-file, extra-field, and header/no-record criteria are covered by the suite and pass.
+
+Not run: the Drydock-executed acceptance harness itself (`acceptance/runner.py`), and `pytest -q` directly, because pytest is not installed in the default interpreter.
+
+BLOCKERS:
+- pytest is not a declared dependency; `pytest -q` alone will not run until it is added via `uv add --dev pytest` with a generated `uv.lock`.
+- COMPASS.md is missing, so the write-authorization scope was inferred from the spec.
+
+&lt;blueprint-decisions&gt;
+[{&quot;spec&quot;:&quot;001-csv-profile-us1.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Invalid UTF-8 input exit code&quot;,&quot;decision&quot;:&quot;FR-005 lists exit 1 for unreadable files and exit 3 for invalid CSV. A file that is not valid UTF-8 is treated as invalid CSV and exits 3 with a diagnostic. Exit 1 is reserved for OS-level read failures. Is that acceptable, or should undecodable bytes exit 1?&quot;}]
+&lt;/blueprint-decisions&gt;
+```</pre></article>
+</main>
+</body>
+</html>

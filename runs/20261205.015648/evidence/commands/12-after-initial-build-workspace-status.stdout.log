@@ -1,0 +1,15 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status — workspace
+
+Target: CsvStat_speckit
+   Phase:     Loop
+   State:     1 closed/implemented
+   Detail:    0 imported · 1 authored · metadata built
+   Plan:      1 closed/implemented
+   Next Step: drydock refit CsvStat_speckit BOTH <Scope> <Change>
+   12-5:      ✓   drydock build status CsvStat_speckit
+   12-5:      ✓   drydock build CsvStat_speckit --override --repair-attempts 6
+   12-5:      ✓   drydock build status CsvStat_speckit
+   12-5:      ✓   drydock speckit CsvStat_speckit /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/speckit
+   12-5:      ✓   drydock init CsvStat_speckit
+

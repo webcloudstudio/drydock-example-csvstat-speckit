@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/CsvStat_speckit/evidence/score-release.json</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/CsvStat_speckit/evidence/score-release.json</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/CsvStat_speckit/evidence/score-release.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 5,
+  &quot;recorded_at&quot;: &quot;2026-12-05T01:59:51+00:00&quot;,
+  &quot;target&quot;: &quot;CsvStat_speckit&quot;,
+  &quot;verdict&quot;: &quot;PASSED&quot;,
+  &quot;verdict_line&quot;: &quot;CsvStat_speckit: PASSED \u2014 5 of 5&quot;,
+  &quot;statement&quot;: &quot;CsvStat_speckit: PASSED \u2014 5 of 5\n\n  001-csv-profile/FR-001  MET       csvstat.py main(): `if len(args) != 1` fails with EXIT_USAGE; probe: single valid path ok.csv returned rc 0 with a profile; probe: missing_arg (no args) returned rc 2, empty stdout; probe: extra_arg (two files) returned rc 2, empty stdout\n  001-csv-profile/FR-002  MET       csvstat.py read_values(): `rows[0] != EXPECTED_HEADER` rejects other headers; csvstat.py read_values(): `if not values` rejects header-only input; csvstat.py read_values(): `INTEGER_PATTERN.fullmatch(field)` with pattern -?[0-9]+; probe: bad_header (&#x27;val&#x27; and &#x27;value,other&#x27;) rc 3; no_records rc 3; probe: &#x27;1.5&#x27;, &#x27;+1&#x27;, &#x27; 1&#x27; rc 3 with &#x27;not an integer&#x27; on stderr; probe: &#x27;-0&#x27;, &#x27;007&#x27;, and 60-digit integers accepted and profiled correctly\n  001-csv-profile/FR-003  MET       csvstat.py OUTPUT_HEADER and profile_values() emit value,integer,count,0,distinct,min,max,sum,mean,median; probe: [1,2,3,4] -&gt; value,integer,4,0,4,1,4,10,2.50,2.50; probe: [1,2,2] -&gt; value,integer,3,0,2,1,2,5,1.67,2.00 (distinct=2, median=2.00); probe: [-1,-2] -&gt; value,integer,2,0,2,-2,-1,-3,-1.50,-1.50; probe: 60-digit value plus 1 -&gt; sum and mean computed exactly with no overflow\n  001-csv-profile/FR-004  MET       csvstat.py _round_div_half_away() rounds magnitude up when 2*remainder &gt;= denominator, then reapplies sign; probe: eight values with one -1 and seven 0s -&gt; mean -0.13 (tie rounded away from zero); probe: eight values with one 1 and seven 0s -&gt; mean 0.13; probe: [0,1] -&gt; mean 0.50, median 0.50; all-same -5 -&gt; -5.00; probe: stdout contained no CR and always ended with LF across all valid cases\n  001-csv-profile/FR-005  MET       probe: missing and extra argument -&gt; rc 2, stdout empty, message on stderr; probe: nonexistent path and directory path -&gt; rc 1 (OSError mapped to UnreadableInputError), stdout empty; probe: bad header, no records, extra field, non-integer, blank line, unterminated quote -&gt; rc 3, stdout empty; csvstat.py _fail() writes to sys.stderr; render_profile is only reached on success&quot;,
+  &quot;complete&quot;: true,
+  &quot;governed_gate&quot;: {
+    &quot;name&quot;: &quot;full&quot;,
+    &quot;outcome&quot;: &quot;PASS&quot;,
+    &quot;argv&quot;: [
+      &quot;python3&quot;,
+      &quot;/home/barlo/projects/drydock/uat/CsvStat_speckit/grader/baseline.py&quot;,
+      &quot;.&quot;
+    ],
+    &quot;return_code&quot;: 0,
+    &quot;duration_ms&quot;: 103,
+    &quot;detail&quot;: &quot;&quot;,
+    &quot;timed_out&quot;: false,
+    &quot;build_identity&quot;: &quot;1f5faf713753fa9e&quot;,
+    &quot;stdout&quot;: &quot;PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\n6 passed, 0 failed\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  &quot;criteria&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The CLI runs with exactly one path argument and rejects zero or two arguments with exit 2.&quot;,
+      &quot;evidence&quot;: [
+        &quot;csvstat.py main(): `if len(args) != 1` fails with EXIT_USAGE&quot;,
+        &quot;probe: single valid path ok.csv returned rc 0 with a profile&quot;,
+        &quot;probe: missing_arg (no args) returned rc 2, empty stdout&quot;,
+        &quot;probe: extra_arg (two files) returned rc 2, empty stdout&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Header must be exactly `value`, at least one data record is required, and integers are accepted only when they fullmatch -?[0-9]+.&quot;,
+      &quot;evidence&quot;: [
+        &quot;csvstat.py read_values(): `rows[0] != EXPECTED_HEADER` rejects other headers&quot;,
+        &quot;csvstat.py read_values(): `if not values` rejects header-only input&quot;,
+        &quot;csvstat.py read_values(): `INTEGER_PATTERN.fullmatch(field)` with pattern -?[0-9]+&quot;,
+        &quot;probe: bad_header (&#x27;val&#x27; and &#x27;value,other&#x27;) rc 3; no_records rc 3&quot;,
+        &quot;probe: &#x27;1.5&#x27;, &#x27;+1&#x27;, &#x27; 1&#x27; rc 3 with &#x27;not an integer&#x27; on stderr&quot;,
+        &quot;probe: &#x27;-0&#x27;, &#x27;007&#x27;, and 60-digit integers accepted and profiled correctly&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-003&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Valid input emits the exact 10-column header followed by one data row with the specified field order and values.&quot;,
+      &quot;evidence&quot;: [
+        &quot;csvstat.py OUTPUT_HEADER and profile_values() emit value,integer,count,0,distinct,min,max,sum,mean,median&quot;,
+        &quot;probe: [1,2,3,4] -&gt; value,integer,4,0,4,1,4,10,2.50,2.50&quot;,
+        &quot;probe: [1,2,2] -&gt; value,integer,3,0,2,1,2,5,1.67,2.00 (distinct=2, median=2.00)&quot;,
+        &quot;probe: [-1,-2] -&gt; value,integer,2,0,2,-2,-1,-3,-1.50,-1.50&quot;,
+        &quot;probe: 60-digit value plus 1 -&gt; sum and mean computed exactly with no overflow&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-004&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Mean and median are always two-decimal, ties round away from zero in both signs, other fields are plain integers, and output uses LF only.&quot;,
+      &quot;evidence&quot;: [
+        &quot;csvstat.py _round_div_half_away() rounds magnitude up when 2*remainder &gt;= denominator, then reapplies sign&quot;,
+        &quot;probe: eight values with one -1 and seven 0s -&gt; mean -0.13 (tie rounded away from zero)&quot;,
+        &quot;probe: eight values with one 1 and seven 0s -&gt; mean 0.13&quot;,
+        &quot;probe: [0,1] -&gt; mean 0.50, median 0.50; all-same -5 -&gt; -5.00&quot;,
+        &quot;probe: stdout contained no CR and always ended with LF across all valid cases&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-csv-profile/FR-005&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Each listed failure class returns its specified exit code with empty stdout, and diagnostics go to stderr.&quot;,
+      &quot;evidence&quot;: [
+        &quot;probe: missing and extra argument -&gt; rc 2, stdout empty, message on stderr&quot;,
+        &quot;probe: nonexistent path and directory path -&gt; rc 1 (OSError mapped to UnreadableInputError), stdout empty&quot;,
+        &quot;probe: bad header, no records, extra field, non-integer, blank line, unterminated quote -&gt; rc 3, stdout empty&quot;,
+        &quot;csvstat.py _fail() writes to sys.stderr; render_profile is only reached on success&quot;
+      ]
+    }
+  ],
+  &quot;guardrail_ids&quot;: [],
+  &quot;observations&quot;: [],
+  &quot;blockers&quot;: [],
+  &quot;attestations&quot;: [],
+  &quot;kit_faults&quot;: [],
+  &quot;warnings&quot;: [],
+  &quot;improvements&quot;: [
+    &quot;Put the spec at specs/001-csv-profile/spec.md in the tree. It is absent here, so these criteria can be checked only against the facts, not against the source spec.&quot;,
+    &quot;Decide whether a UTF-8 BOM before `value` should be accepted. It is currently rejected as an incorrect header (exit 3). Add a stated rule and a test either way.&quot;,
+    &quot;State the exit code for invalid UTF-8 content. It currently exits 3 as invalid CSV, while an unreadable file exits 1. The spec does not settle which applies.&quot;,
+    &quot;Add a command-level test covering each exit code and the empty-stdout rule. The existing pytest suite was not inspected for this, and a single runnable check would let these trials be graded by a command instead of a probe.&quot;
+  ],
+  &quot;identities&quot;: {
+    &quot;code&quot;: &quot;208edf8aeb5190386749a1354a8de52b569db32a&quot;,
+    &quot;sea_trials&quot;: &quot;76b5dbda84010438c88193abfed73c3f4390e18f71cbf2d4639c0bb0496af453&quot;,
+    &quot;blueprint&quot;: {}
+  },
+  &quot;execution_id&quot;: &quot;20261205.015917.196Z-1c01acd7&quot;
+}
+</pre></article>
+</main>
+</body>
+</html>

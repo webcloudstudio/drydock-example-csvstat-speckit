@@ -1,0 +1,9 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+speckit: authoring acceptance for 001-csv-profile-us1
+2026-12-04 20:56:48 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+Spec Kit integrated: 1 node(s), 1 acceptance file(s)
+  manifest:  /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/workspace/targets/CsvStat_speckit/MANIFEST.md
+  index:     /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/workspace/targets/CsvStat_speckit/SPECKIT.json
+  coverage:  /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261205.015648/workspace/targets/CsvStat_speckit/SPECKIT_COVERAGE.md
+Next: drydock build CsvStat_speckit
