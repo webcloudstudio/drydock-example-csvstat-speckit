@@ -1,0 +1,16 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-23 22:49:07 EST  Calling CLAUDE/haiku (score release)...
+[output] json wrapper discarded: 'earlier-turn text'
+  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+
+CsvStat_speckit: PASSED — 5 of 5
+
+  001-csv-profile/FR-001  MET       csvstat.py:122-124 rejects any argv length other than 1 with EXIT_USAGE and no stdout; probe: fr1_no_args rc=2 stdout='' ; fr1_two_args rc=2 stdout='' ; fr1_three_args rc=2 stdout=''; probe: fr1_one_arg rc=0 with a full profile on stdout
+  001-csv-profile/FR-002  MET       csvstat.py:27-29 defines COLUMN_NAME 'value' and INTEGER_PATTERN r'-?[0-9]+'; csvstat.py:53-54 requires rows[0] == ['value']; csvstat.py:57-58 requires at least one record; csvstat.py:67-69 uses INTEGER_PATTERN.fullmatch before int(field); probe: fr2_other_header rc=3 ; fr2_two_cols_header rc=3 ; fr2_no_records rc=3 ; fr2_float (1.0) rc=3 ; fr2_plus (+1) rc=3 ; fr2_exp (1e3) rc=3 ; fr2_space ( 1) rc=3; probe: fr2_negzero (-0) rc=0 ; fr2_many (-5,10,0) rc=0 with rows=3
+  001-csv-profile/FR-003  MET       csvstat.py:27 HEADER_LINE equals the spec header; csvstat.py:86-98 builds the fields in the specified order and returns header + row + LF; probe: fr3_exact stdout == 'column,type,rows,nulls,distinct,min,max,sum,mean,median\nvalue,integer,3,0,3,1,3,6,2.00,2.00\n' for input 1,2,3 (rc=0, stderr empty); probe: fr2_many row 'value,integer,3,0,3,-5,10,5,1.67,0.00' has correct count, distinct, min, max, sum, mean, and median by hand
+  001-csv-profile/FR-004  MET       csvstat.py:36-43 format_fixed_two uses floor(|v|*100 + 1/2) and applies the sign afterward, giving half-away-from-zero rounding; csvstat.py:131 writes bytes via sys.stdout.buffer, and profile() at csvstat.py:98 joins with '\n' only; probe: fr4_half_up_pos mean 0.01 ; fr4_half_up_neg mean -0.01 ; fr4_eighth mean 0.13 ; fr4_median_half median 2.50; probe: fr4_crlf_input stdout contains no CR and ends with a single LF
+  001-csv-profile/FR-005  MET       csvstat.py:122-124 usage error returns EXIT_USAGE=2 ; csvstat.py:108-110 OSError returns EXIT_UNREADABLE=1 with message to stderr; csvstat.py:50-51 csv.Error and csvstat.py:53-69 header, record, field, and integer checks all raise InvalidInputError, mapped to EXIT_INVALID=3 at csvstat.py:114-115; csvstat.py:127-128 writes diagnostics to stderr; stdout is only written on success at csvstat.py:129-132; probe: fr5_missing_file rc=1 stdout='' stderr 48 bytes ; fr5_directory rc=1 stdout='' ; fr5_unterminated_quote rc=3 ; fr5_nul rc=3 ; fr5_empty_file rc=3 ; fr5_extra_field rc=3 ; fr5_nonint rc=3 ; fr5_blank_line rc=3 ; all with stdout=''
+
+Scorecard: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261224.034712/workspace/targets/CsvStat_speckit/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261224.034712/workspace/targets/CsvStat_speckit/evidence/score-release.json
+Target - committed project workspace git store

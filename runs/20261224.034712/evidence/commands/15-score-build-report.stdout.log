@@ -1,0 +1,18 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Build report: CsvStat_speckit
+  evidence: /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261224.034712/workspace/targets/CsvStat_speckit/evidence
+  usage:    /home/barlo/projects/drydock/uat/CsvStat_speckit/runs/20261224.034712/workspace/logs/llm.jsonl
+
+  Blueprint acceptance (last `score ac`): PASS 9  FAIL 0  UNVERIFIED 0  PREPASSED 0  (9 AC)
+
+  Block                Build AC  Calls   Cached  Uncached     Hit  Output    Time
+  ───────────────────────────────────────────────────────────────────────────────
+  ✓ Block 1 · Service       9/9      1  275,027        20  100.0%  16,099  1m 04s
+  ───────────────────────────────────────────────────────────────────────────────
+  TOTAL                     9/9      1  275,027        20  100.0%  16,099  1m 04s
+
+  Blocks: 1/1 verified · 1 on first call · 0 repaired
+  Model:  haiku
+  Tokens: 275,027 cached · 20 uncached · 16,099 out
+

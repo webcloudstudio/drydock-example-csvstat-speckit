@@ -1,0 +1,35 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: CsvStat_speckit
+scope: entire project
+frontier: 001-csv-profile-us1
+git: baseline application 614b462c9872
+git: baseline CsvStat_speckit c424ae1f9a04
+
+BLOCK block-1  name="Block 1 · Service"  calls_max=7
+  story=001-csv-profile-us1  "001-csv-profile US1: Profile an integer column"
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-1 | speckit/001-csv-profile-us1.md | call=1 | app=85fe3d485831 target=785564747138
+    result=ok  rc=0  execution=20261224.034755.189Z-31f58d17
+    status  9/9 checks passed
+      story=001-csv-profile-us1  9/9 checks passed
+        check=c7a60446-ccee-5251-93a4-f4bf2b1caf3d  PASS
+        check=e2bf24a3-e7cb-5cd3-af14-aac4551a85e5  PASS
+        check=855024a0-cd17-5f6a-b91e-83785a7ec332  PASS
+        check=70c3914f-e4e3-580b-b930-5cbc971b2e53  PASS
+        check=168613b9-0546-5293-9dab-fd340dc7a6d1  PASS
+        check=f975470f-544c-5dee-91ef-da591fdb1269  PASS
+        check=febc7202-1aba-5da6-965d-08677def11db  PASS
+        check=614022f1-c6a4-57af-9a7f-60b9a5acd343  PASS
+        check=a21c9f58-7f49-55df-bc40-8dc4ca3dfa6a  PASS
+git: block-1 | speckit/001-csv-profile-us1.md | call=1 | app=unchanged target=d2233a155d63
+
+  DONE  story=001-csv-profile-us1  state=closed/implemented  execution=20261224.034755.189Z-31f58d17  elapsed=1m25s
+git: block-1 | speckit/001-csv-profile-us1.md | step_completed | app=unchanged target=0a77bd99a6d7
+git: build complete application 9c410355e8cc
+git: build complete CsvStat_speckit d9a33eaaf5a1
+cleanup: removed 1 temporary build working copy
+
+result: 1 built, 0 failed, 0 unchanged
+elapsed: 1 minute 27 seconds
+time: agent 1m04s (1 calls) · checks 23s (4 runs, 36 checks) · other 1s

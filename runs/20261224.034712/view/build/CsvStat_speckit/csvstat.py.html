@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/CsvStat_speckit/csvstat.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/CsvStat_speckit/csvstat.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/CsvStat_speckit/csvstat.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;csvstat: profile a single-column CSV file of integers.
+
+Usage: python csvstat.py FILE
+
+Exit codes:
+  0  success; profile written to standard output
+  1  the file cannot be read
+  2  missing or extra argument
+  3  invalid input (CSV syntax, header, no records, extra fields, non-integer)
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import csv
+import io
+import math
+import re
+import sys
+from fractions import Fraction
+from typing import Sequence
+
+EXIT_OK = 0
+EXIT_UNREADABLE = 1
+EXIT_USAGE = 2
+EXIT_INVALID = 3
+
+HEADER_LINE = &quot;column,type,rows,nulls,distinct,min,max,sum,mean,median&quot;
+COLUMN_NAME = &quot;value&quot;
+INTEGER_PATTERN = re.compile(r&quot;-?[0-9]+&quot;)
+
+
+class InvalidInputError(Exception):
+    &quot;&quot;&quot;The file was readable but its contents are not a valid integer profile input.&quot;&quot;&quot;
+
+
+def format_fixed_two(value: Fraction) -&gt; str:
+    &quot;&quot;&quot;Format a rational to two decimal places, rounding half away from zero.&quot;&quot;&quot;
+    negative = value &lt; 0
+    hundredths = math.floor(abs(value) * 100 + Fraction(1, 2))
+    if hundredths == 0:
+        negative = False
+    sign = &quot;-&quot; if negative else &quot;&quot;
+    return f&quot;{sign}{hundredths // 100}.{hundredths % 100:02d}&quot;
+
+
+def parse_values(text: str) -&gt; list[int]:
+    &quot;&quot;&quot;Parse CSV text with a single &#x27;value&#x27; column of integers and return the integers.&quot;&quot;&quot;
+    try:
+        rows = list(csv.reader(io.StringIO(text)))
+    except csv.Error as exc:
+        raise InvalidInputError(f&quot;invalid CSV: {exc}&quot;) from exc
+
+    if not rows or rows[0] != [COLUMN_NAME]:
+        raise InvalidInputError(f&quot;header must be exactly one column named &#x27;{COLUMN_NAME}&#x27;&quot;)
+
+    records = rows[1:]
+    if not records:
+        raise InvalidInputError(&quot;no data records after the header&quot;)
+
+    values: list[int] = []
+    for number, row in enumerate(records, start=1):
+        if len(row) != 1:
+            raise InvalidInputError(
+                f&quot;record {number}: expected exactly one field, found {len(row)}&quot;
+            )
+        field = row[0]
+        if INTEGER_PATTERN.fullmatch(field) is None:
+            raise InvalidInputError(f&quot;record {number}: not an integer: {field!r}&quot;)
+        values.append(int(field))
+    return values
+
+
+def profile(values: Sequence[int]) -&gt; str:
+    &quot;&quot;&quot;Return the two-line profile output (with trailing LF) for a non-empty list of integers.&quot;&quot;&quot;
+    count = len(values)
+    total = sum(values)
+    mean = Fraction(total, count)
+
+    ordered = sorted(values)
+    middle = count // 2
+    if count % 2:
+        median = Fraction(ordered[middle])
+    else:
+        median = Fraction(ordered[middle - 1] + ordered[middle], 2)
+
+    fields = [
+        COLUMN_NAME,
+        &quot;integer&quot;,
+        str(count),
+        &quot;0&quot;,
+        str(len(set(values))),
+        str(ordered[0]),
+        str(ordered[-1]),
+        str(total),
+        format_fixed_two(mean),
+        format_fixed_two(median),
+    ]
+    return HEADER_LINE + &quot;\n&quot; + &quot;,&quot;.join(fields) + &quot;\n&quot;
+
+
+def run(path: str) -&gt; tuple[int, str, str]:
+    &quot;&quot;&quot;Profile the file at path. Returns (exit_code, stdout_text, stderr_text).&quot;&quot;&quot;
+    try:
+        with open(path, &quot;r&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as handle:
+            text = handle.read()
+    except UnicodeDecodeError as exc:
+        return EXIT_INVALID, &quot;&quot;, f&quot;invalid CSV: file is not valid UTF-8 ({exc})\n&quot;
+    except OSError as exc:
+        reason = exc.strerror or type(exc).__name__
+        return EXIT_UNREADABLE, &quot;&quot;, f&quot;cannot read {path}: {reason}\n&quot;
+
+    try:
+        values = parse_values(text)
+    except InvalidInputError as exc:
+        return EXIT_INVALID, &quot;&quot;, f&quot;error: {exc}\n&quot;
+
+    return EXIT_OK, profile(values), &quot;&quot;
+
+
+def main(argv: Sequence[str] | None = None) -&gt; int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if len(args) != 1:
+        sys.stderr.write(&quot;usage: python csvstat.py FILE\n&quot;)
+        return EXIT_USAGE
+
+    code, stdout_text, stderr_text = run(args[0])
+    if stderr_text:
+        sys.stderr.write(stderr_text)
+    if stdout_text:
+        # Write bytes so the output uses LF line endings on every platform.
+        sys.stdout.buffer.write(stdout_text.encode(&quot;utf-8&quot;))
+        sys.stdout.buffer.flush()
+    return code
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre></article>
+</main>
+</body>
+</html>

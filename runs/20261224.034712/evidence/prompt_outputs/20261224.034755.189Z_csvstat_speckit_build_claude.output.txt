@@ -1,0 +1,26 @@
+The application directory has only `pyproject.toml` and a clean git tree, so there is no `csvstat.py` yet and no `sources/` directory. `COMPASS.md` is also missing, so I'll follow the step spec's file list (`csvstat.py` at the application root) and stay within the stdlib-only constraint. Writing the implementation now.Now the project test suite. Each test runs the CLI as a subprocess and checks the exit status and the exact stdout bytes, not substrings of diagnostics.A few test comments and the final test's float formatting are sloppy. Tidying them before running anything.Running the project test suite with the pytest available on this machine (the project venv has not been created, since `pyproject.toml` declares no dev dependencies).All 40 pass. Next I'll run the declared acceptance assertions from the speckit blueprint verbatim. I'm extracting them to a scratch directory outside the application so nothing in the app tree changes.All 9 declared checks pass. Checking the tree for stray artifacts from the test run.RESULT: SUCCESS
+
+FILES CHANGED:
+- csvstat.py
+- tests/test_csvstat.py
+
+SUMMARY:
+Implemented User Story 1 (integer column profile) as a stdlib-only Python 3.11+ CLI at the application root.
+
+- `csvstat.py`: `python csvstat.py FILE` reads UTF-8 CSV with a single `value` header and integer records matching `-?[0-9]+`. On success it prints the 10-column header and one profile row with LF endings. Mean and median use exact `Fraction` arithmetic, rounded half away from zero to two decimals, with no negative zero. Exit codes: 2 for a wrong argument count, 1 for an unreadable file, 3 for invalid input. Diagnostics go to stderr and stdout stays empty on every error.
+- `tests/test_csvstat.py`: 40 pytest tests. Each runs the CLI as a subprocess and checks the exit status and exact stdout bytes. They cover the three acceptance scenarios, argument counts, missing and directory paths, negative/zero/leading-zero/huge/quoted/CRLF input, rounding, median odd and even, header variants, blank lines, invalid UTF-8, NUL bytes, and unterminated quotes.
+
+Verification run:
+- `pytest -q` (the drydock venv's pytest, run from the application directory): 40 passed.
+- The 9 declared Programmatic Acceptance checks from `001-csv-profile-us1.md` were extracted verbatim and run against the built app. All 9 pass. The extraction runner lives in `/tmp/csvstat_ac`, outside the application.
+
+Choices and gaps to review:
+- **`COMPASS.md` is missing**, so I have no persisted write-authorization file. I only wrote the two files the step names: `csvstat.py` and a test file under `tests/`.
+- **No project venv or `uv.lock` was created.** `pyproject.toml` declares no pytest dependency, and the language foundation (`check_environment.py`, `uv.lock`) is not present in this application. The stdlib-only CLI does not need the startup check. Tests ran under the drydock venv's pytest, not a project `.venv`.
+- A UTF-8 BOM at the start of the file is rejected (exit 3), because the spec says UTF-8 and the header must be exactly `value`. Changing this would mean using `utf-8-sig`.
+- Undecodable UTF-8 is classified as invalid input (exit 3), not as unreadable (exit 1).
+- Blank data lines are rejected (exit 3), since they contain zero fields rather than one integer.
+
+<blueprint-decisions>
+[{"spec":"001-csv-profile-us1.md","severity":"Low","subject":"Input encoding and malformed bytes","decision":"A UTF-8 BOM is rejected because the header must be exactly 'value'. Undecodable UTF-8 exits 3 as invalid input, not 1 as unreadable. Blank data lines exit 3. Using utf-8-sig to accept BOMs is a one-line change if preferred."}]
+</blueprint-decisions>

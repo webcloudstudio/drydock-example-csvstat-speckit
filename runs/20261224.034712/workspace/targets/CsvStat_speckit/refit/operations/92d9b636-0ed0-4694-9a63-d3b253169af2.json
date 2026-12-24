@@ -1,0 +1,84 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "dfa9dd28-131a-4fd8-b35d-66a76769cf30",
+        "core_id": "dfa9dd28-131a-4fd8-b35d-66a76769cf30",
+        "criteria": [
+          {
+            "criterion_id": "c7a60446-ccee-5251-93a4-f4bf2b1caf3d",
+            "local_id": "001-csv-profile-us1-s1",
+            "revision_sha256": "d00bd090354f95974c890ae1f2f0feae1d648f017c606c60c5ab5235cb157670"
+          },
+          {
+            "criterion_id": "e2bf24a3-e7cb-5cd3-af14-aac4551a85e5",
+            "local_id": "001-csv-profile-us1-s2",
+            "revision_sha256": "c7e31f2e12ec86086f54317b6697fd4db67068966c2d235feb01d45ccbbe3a96"
+          },
+          {
+            "criterion_id": "855024a0-cd17-5f6a-b91e-83785a7ec332",
+            "local_id": "001-csv-profile-us1-s3",
+            "revision_sha256": "aebd3b682bf4b4c4c92dd6e6e2bc43a9e2c7b6d424ec487e5ecd797bbcee1b39"
+          },
+          {
+            "criterion_id": "70c3914f-e4e3-580b-b930-5cbc971b2e53",
+            "local_id": "001-csv-profile-us1-extra-arg",
+            "revision_sha256": "e9fab3c2231ffc125da6484b48f899ae1ee1defa6cdcc249779f40b2246d8b6b"
+          },
+          {
+            "criterion_id": "168613b9-0546-5293-9dab-fd340dc7a6d1",
+            "local_id": "001-csv-profile-us1-unreadable-file",
+            "revision_sha256": "e4f8937a939e128a7c06c0b5ffd64ebb6ef04813402efd0fc1795a313ac406af"
+          },
+          {
+            "criterion_id": "f975470f-544c-5dee-91ef-da591fdb1269",
+            "local_id": "001-csv-profile-us1-negative-integers",
+            "revision_sha256": "eb4c48a7dc9caa8fb69883693748634e2c49060531855d3df80eaa9f6db3b0bb"
+          },
+          {
+            "criterion_id": "febc7202-1aba-5da6-965d-08677def11db",
+            "local_id": "001-csv-profile-us1-integer-pattern-rejects-non-members",
+            "revision_sha256": "cffccee4847bf1b48bc40530a8b91fe0b9388b86125988ccdda52192e05d8547"
+          },
+          {
+            "criterion_id": "614022f1-c6a4-57af-9a7f-60b9a5acd343",
+            "local_id": "001-csv-profile-us1-rounding-half-away-from-zero",
+            "revision_sha256": "0f9fa6ab3f398bacd6cca87408ba8a1c41cb6c3b110c9ecb6709ddfca7ac346e"
+          },
+          {
+            "criterion_id": "a21c9f58-7f49-55df-bc40-8dc4ca3dfa6a",
+            "local_id": "001-csv-profile-us1-invalid-input-exits-3",
+            "revision_sha256": "35d26e961e31b20d686661bc500d57e949937e22be72e035a2e0cc183f31a1a8"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "92d9b636-0ed0-4694-9a63-d3b253169af2:0",
+        "operation_id": "92d9b636-0ed0-4694-9a63-d3b253169af2",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/speckit/001-csv-profile-us1.md",
+        "source_sha256": "2a00cb5e1bab0ec18ab839c9b36868e8c2d37f57caae70e7cde45cf33313249b"
+      }
+    }
+  ],
+  "expected_head": "b812ba31496ab1ce6a829f04d9e18c3be8e759ab",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "92d9b636-0ed0-4694-9a63-d3b253169af2",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "b812ba31496ab1ce6a829f04d9e18c3be8e759ab",
+  "writes": {
+    "blueprint/speckit/001-csv-profile-us1.md": {
+      "post_sha256": "8d3b4c9accf816e565a328c8829a72841f664f0267815605d1bcbe1a912216e9",
+      "pre_sha256": "8d3b4c9accf816e565a328c8829a72841f664f0267815605d1bcbe1a912216e9"
+    }
+  }
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/CsvStat_speckit/tests/test_csvstat.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/CsvStat_speckit/tests/test_csvstat.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/CsvStat_speckit/tests/test_csvstat.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavioral tests for csvstat.py.
+
+Each test runs the CLI as a subprocess in an isolated temporary directory and
+checks the exit status and the exact bytes written to standard output.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ENTRY = Path(__file__).resolve().parent.parent / &quot;csvstat.py&quot;
+HEADER = b&quot;column,type,rows,nulls,distinct,min,max,sum,mean,median\n&quot;
+
+
+def run_cli(cwd: Path, *args: str | bytes) -&gt; subprocess.CompletedProcess[bytes]:
+    return subprocess.run(
+        [sys.executable, str(ENTRY), *args],
+        cwd=cwd,
+        capture_output=True,
+    )
+
+
+def write_csv(directory: Path, body: bytes, name: str = &quot;data.csv&quot;) -&gt; str:
+    path = directory / name
+    path.write_bytes(body)
+    return name
+
+
+def expected_row(*fields: str) -&gt; bytes:
+    return HEADER + (&quot;,&quot;.join(fields) + &quot;\n&quot;).encode(&quot;utf-8&quot;)
+
+
+# --- Acceptance scenarios (spec US1) ---------------------------------------
+
+def test_valid_integers_produce_profile_and_exit_zero(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n1\n2\n3\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,3,0,3,1,3,6,2.00,2.00\n&quot;
+    assert result.stderr == b&quot;&quot;
+
+
+def test_no_argument_exits_2_with_empty_stdout(tmp_path: Path) -&gt; None:
+    result = run_cli(tmp_path)
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+
+
+def test_non_integer_value_exits_3_with_empty_stdout(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n4\n1.5\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+
+
+# --- Argument handling ------------------------------------------------------
+
+def test_two_arguments_exit_2(tmp_path: Path) -&gt; None:
+    write_csv(tmp_path, b&quot;value\n1\n&quot;, &quot;a.csv&quot;)
+    write_csv(tmp_path, b&quot;value\n1\n&quot;, &quot;b.csv&quot;)
+    result = run_cli(tmp_path, &quot;a.csv&quot;, &quot;b.csv&quot;)
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+
+
+def test_missing_file_exits_1(tmp_path: Path) -&gt; None:
+    result = run_cli(tmp_path, &quot;missing.csv&quot;)
+    assert result.returncode == 1
+    assert result.stdout == b&quot;&quot;
+
+
+def test_directory_argument_exits_1(tmp_path: Path) -&gt; None:
+    (tmp_path / &quot;subdir&quot;).mkdir()
+    result = run_cli(tmp_path, &quot;subdir&quot;)
+    assert result.returncode == 1
+    assert result.stdout == b&quot;&quot;
+
+
+# --- Value parsing ----------------------------------------------------------
+
+def test_negative_integers_are_accepted(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n-2\n3\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,2,0,2,-2,3,1,0.50,0.50\n&quot;
+
+
+def test_negative_zero_is_an_integer(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n-0\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,1,0,1,0,0,0,0.00,0.00\n&quot;
+
+
+def test_leading_plus_sign_is_rejected(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n+1\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+
+
+def test_non_breaking_space_is_rejected(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, &quot;value\n1\u00a0\n&quot;.encode(&quot;utf-8&quot;))
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+
+
+def test_leading_zeros_are_accepted_as_base_ten(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n007\n010\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,2,0,2,7,10,17,8.50,8.50\n&quot;
+
+
+def test_very_large_integers_are_exact(tmp_path: Path) -&gt; None:
+    big = 10**30
+    name = write_csv(tmp_path, f&quot;value\n{big}\n{big}\n&quot;.encode())
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + (
+        f&quot;value,integer,2,0,1,{big},{big},{2 * big},{big}.00,{big}.00\n&quot;
+    ).encode()
+
+
+def test_quoted_integer_field_is_accepted(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&#x27;value\n&quot;5&quot;\n&#x27;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,1,0,1,5,5,5,5.00,5.00\n&quot;
+
+
+def test_crlf_line_endings_are_accepted(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\r\n1\r\n2\r\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,2,0,2,1,2,3,1.50,1.50\n&quot;
+
+
+def test_missing_final_newline_is_accepted(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n4\n9&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,2,0,2,4,9,13,6.50,6.50\n&quot;
+
+
+def test_duplicate_values_count_once_in_distinct(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n5\n5\n5\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,3,0,1,5,5,15,5.00,5.00\n&quot;
+
+
+def test_single_record_profile(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n42\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,1,0,1,42,42,42,42.00,42.00\n&quot;
+
+
+def test_median_of_even_count_averages_middle_values(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n10\n1\n4\n3\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    # sorted: 1,3,4,10 -&gt; median (3+4)/2 = 3.5
+    assert result.stdout == HEADER + b&quot;value,integer,4,0,4,1,10,18,4.50,3.50\n&quot;
+
+
+def test_median_of_odd_count_uses_middle_value(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n10\n1\n4\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,3,0,3,1,10,15,5.00,4.00\n&quot;
+
+
+# --- Rounding (half away from zero) ----------------------------------------
+
+def test_mean_of_one_eighth_rounds_up_to_0_13(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n&quot; + b&quot;0\n&quot; * 7 + b&quot;1\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,8,0,2,0,1,1,0.13,0.00\n&quot;
+
+
+def test_mean_of_negative_one_eighth_rounds_away_from_zero(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n-1\n&quot; + b&quot;0\n&quot; * 7)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,8,0,2,-1,0,-1,-0.13,0.00\n&quot;
+
+
+def test_value_that_rounds_to_zero_has_no_negative_sign(tmp_path: Path) -&gt; None:
+    # sum -1 over 1000 records -&gt; mean -0.001 -&gt; rounds to 0.00, not -0.00
+    name = write_csv(tmp_path, b&quot;value\n-1\n&quot; + b&quot;0\n&quot; * 999)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,1000,0,2,-1,0,-1,0.00,0.00\n&quot;
+
+
+def test_negative_even_count_median_is_exact_negative_half(tmp_path: Path) -&gt; None:
+    # sorted -2,-1 -&gt; median -1.5, mean -1.5
+    name = write_csv(tmp_path, b&quot;value\n-1\n-2\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == HEADER + b&quot;value,integer,2,0,2,-2,-1,-3,-1.50,-1.50\n&quot;
+
+
+# --- Header and structure ---------------------------------------------------
+
+@pytest.mark.parametrize(
+    &quot;body&quot;,
+    [
+        b&quot;&quot;,
+        b&quot;value\n&quot;,
+        b&quot;Value\n1\n&quot;,
+        b&quot; value\n1\n&quot;,
+        b&quot;other\n1\n&quot;,
+        b&quot;value,other\n1,2\n&quot;,
+        b&quot;1\n2\n&quot;,
+    ],
+)
+def test_header_or_missing_records_exit_3(tmp_path: Path, body: bytes) -&gt; None:
+    name = write_csv(tmp_path, body)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+
+
+@pytest.mark.parametrize(&quot;body&quot;, [b&quot;value\n1,2\n&quot;, b&quot;value\n1,\n&quot;, b&quot;value\n,1\n&quot;])
+def test_extra_or_empty_fields_exit_3(tmp_path: Path, body: bytes) -&gt; None:
+    name = write_csv(tmp_path, body)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+
+
+def test_blank_data_line_exits_3(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n1\n\n2\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+
+
+def test_empty_string_field_exits_3(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&#x27;value\n&quot;&quot;\n&#x27;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+
+
+def test_invalid_utf8_exits_3(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n\xff\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+
+
+def test_nul_byte_exits_3(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n1\x00\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+
+
+def test_unterminated_quote_exits_3(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&#x27;value\n&quot;1\n&#x27;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+
+
+# --- Output format ----------------------------------------------------------
+
+def test_output_uses_lf_and_ends_with_single_newline(tmp_path: Path) -&gt; None:
+    name = write_csv(tmp_path, b&quot;value\n1\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert b&quot;\r&quot; not in result.stdout
+    assert result.stdout.endswith(b&quot;\n&quot;)
+    assert not result.stdout.endswith(b&quot;\n\n&quot;)
+    assert result.stdout.count(b&quot;\n&quot;) == 2
+
+
+def test_mixed_input_produces_expected_row(tmp_path: Path) -&gt; None:
+    # values 7,-3,7,0,12: sum 23, mean 4.6, sorted -3,0,7,7,12 -&gt; median 7
+    name = write_csv(tmp_path, b&quot;value\n7\n-3\n7\n0\n12\n&quot;)
+    result = run_cli(tmp_path, name)
+    assert result.returncode == 0
+    assert result.stdout == expected_row(
+        &quot;value&quot;, &quot;integer&quot;, &quot;5&quot;, &quot;0&quot;, &quot;4&quot;, &quot;-3&quot;, &quot;12&quot;, &quot;23&quot;, &quot;4.60&quot;, &quot;7.00&quot;,
+    )
+</pre></article>
+</main>
+</body>
+</html>
